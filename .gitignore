@@ -5,3 +5,5 @@ queue.json
 *token*.json
 *secret*.json
 __pycache__/
+ugc_queue.json
+private_state/
