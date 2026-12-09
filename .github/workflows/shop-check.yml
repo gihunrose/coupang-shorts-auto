@@ -18,3 +18,5 @@ jobs:
           node-version: '22'
       - run: node --check shop/app.js
       - run: node shop/test.cjs
+      - run: node --check shop/reels/reels.js
+      - run: node shop/reels-test.cjs
