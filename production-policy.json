@@ -1,0 +1,27 @@
+{
+  "duration_min": 5,
+  "duration_max": 8,
+  "duration_default": 7,
+  "daily_target": 2,
+  "format": "9:16",
+  "style": "human-led UGC",
+  "paid_generation": false,
+  "auto_publish": false,
+  "providers": [
+    {
+      "name": "Google Flow",
+      "mode": "manual_free_if_eligible",
+      "url": "https://labs.google/fx/tools/flow"
+    },
+    {
+      "name": "Wan2.2",
+      "mode": "self_hosted_gpu",
+      "url": "https://github.com/Wan-Video/Wan2.2"
+    },
+    {
+      "name": "LTX-Video",
+      "mode": "self_hosted_gpu",
+      "url": "https://github.com/Lightricks/LTX-Video"
+    }
+  ]
+}
