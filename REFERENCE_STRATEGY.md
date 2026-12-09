@@ -1,0 +1,11 @@
+# Reference-first creative strategy — runner-up
+Goal: reproduce the commercial mechanism of proven short-form content, not its protected expression. Success is eligible sales, not ranking #2 literally.
+## Daily reference selection
+For each platform, find at least 3 relevant public videos posted within 7 days, falling back to 30 days if necessary. Record URL, creator/channel, date, view count and observation time, audience/category, duration and evidence source. If exact metrics are unavailable, mark null; never invent views. Compare videos of similar age; views/day is only an average proxy. If a second observation exists, compute actual change over the elapsed interval. Compare against the creator's typical comparable videos where evidence exists. Prefer attainable outliers over celebrity-driven absolute views.
+Rank: recent view velocity 35%, relative outperformance 25%, audience fit 20%, purchase intent 15%, free production fit 5%. Missing evidence remains unscored, not a fabricated estimate.
+## Translate rather than copy
+Extract the first 1.5 seconds, visual problem, demonstration, camera scale, pacing, subtitle rhythm, transition, CTA and reason to buy. Use a different original fictional presenter, scene, camera framing, Korean wording, licensed/original audio, and exact authorized product visuals. No downloaded reference frames/audio, creator impersonation, copied distinctive script or watermark. Do not fake product effects. Preserve ad and AI disclosure.
+Default 7s: 0–1.5 hook, 1.5–5 demo, 5–7 profile CTA. Adapt only the mechanics; validate product fidelity and speech.
+Shorts: 40–70, practical benefits, clear subtitles. Reels: women 20–49, beauty/interior/parenting/everyday life; tasteful everyday UGC. Parenting requires applicable certification/recall and safety verification.
+## Feedback
+Test two distinct concepts when quota permits, not near-identical spam. Use actual 48–72h retention, swipe/stay, clicks and eligible sales if available; don't infer attribution or winner from tiny samples. Never consume paid credits. Two total free generation attempts per day until extra verified free capacity exists. Public publishing and product listing only after actual authorization and verified publication. No artificial traffic.
