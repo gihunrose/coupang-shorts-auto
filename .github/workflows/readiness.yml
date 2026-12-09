@@ -4,6 +4,8 @@ on:
     paths:
       - pipeline.py
       - test_pipeline.py
+      - approval_funnel.py
+      - test_approval_funnel.py
       - research/next-production.json
       - production-policy.json
       - '.github/workflows/readiness.yml'
@@ -24,8 +26,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest -v test_pipeline test_register_product test_shorts_package test_youtube_upload test_coupang_deeplink test_publication_guard test_ugc_batch test_coupang_catalog
+      - run: python -m unittest -v test_pipeline test_register_product test_shorts_package test_youtube_upload test_coupang_deeplink test_publication_guard test_ugc_batch test_coupang_catalog test_approval_funnel
       - run: python pipeline.py | tee readiness.json
+      - run: python approval_funnel.py > approval-scenarios.json
       - run: |
           echo '### Production readiness (no network generation)' >> "$GITHUB_STEP_SUMMARY"
           echo '```json' >> "$GITHUB_STEP_SUMMARY"
