@@ -1,7 +1,7 @@
 {
   "date": "2026-12-10",
   "platform": "instagram_reels",
-  "status": "candidate_selected_preproduction_blocked",
+  "status": "beauty_deferred_revenue_stabilization",
   "sources": [
     {
       "url": "https://www.hypenow.io/contents/2026-12-03_2026-12-05-oy-sale-brands/analysis-report",
@@ -46,7 +46,12 @@
       "format": "fabric shaver demo, fallback sample"
     }
   ],
-  "candidates": [
+  "candidates": [],
+  "deferred": [
+    {
+      "product": "Philips GC026/00",
+      "reason": "Official Korean manufacturer page marks discontinued; current affiliate destination and availability unverified"
+    },
     {
       "id": "reels-001-mediheal-pad",
       "product": "메디힐 마데카소사이드 흔적 토너 패드 100매입 1개",
@@ -92,21 +97,13 @@
       "publish_mode": "regular",
       "suggested_publish_time_kst": "20:30",
       "rendered": false,
-      "published": false
-    }
-  ],
-  "deferred": [
-    {
-      "product": "Philips GC026/00",
-      "reason": "Official Korean manufacturer page marks discontinued; current affiliate destination and availability unverified"
+      "published": false,
+      "status": "deferred_by_user",
+      "reason": "Beauty postponed until revenue stabilizes and user explicitly reopens category"
     }
   ],
   "blockers": [
-    "current exact option availability and price",
-    "issued affiliate link for selected SKU",
-    "authorized actual product image/demo footage",
-    "commercial generation terms and remaining free quota",
-    "exact publication approval"
+    "Select non-beauty product in everyday_life, interior or parenting"
   ],
   "paid_credits_used": 0
 }
