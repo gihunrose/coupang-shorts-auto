@@ -1,0 +1,50 @@
+name: HF one-time free UGC validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/hf-first-render.yml
+permissions:
+  contents: read
+concurrency:
+  group: free-video-smoke-test
+  cancel-in-progress: false
+jobs:
+  first-render:
+    if: ${{ github.run_attempt == 1 && github.event.head_commit.message == 'Run first HF free quota validation' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r requirements-free.txt
+      - name: Check token and free quota
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          assert os.environ.get("HF_TOKEN"), "Missing HF_TOKEN"
+          q = HfApi(token=os.environ["HF_TOKEN"]).get_zero_gpu_quota()
+          print("Remaining free GPU seconds:", q.remaining)
+          assert q.remaining >= 150 and q.overquota_used in (0, None), "Free quota insufficient; stop"
+          PY
+      - name: One free-quota render, no paid fallback
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python free_video.py --provider hf --seconds 7 --live --confirm-free-account
+      - name: Verify actual media
+        run: ffprobe -v error -show_entries stream=codec_type,width,height:format=duration -of json media/test_hf.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hf-ugc-7sec-concept
+          path: media/test_hf.mp4
+          retention-days: 1
+          if-no-files-found: error
