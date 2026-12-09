@@ -19,7 +19,7 @@
   "catalog": {
     "strategy": "independent Instagram latest-ten catalog implemented in repository; live deployment unverified",
     "path": "/reels/",
-    "url": "https://coupang-shorts-auto.gihunrose2.workers.dev/reels/"
+    "url": "https://pick.harumood.workers.dev/reels/"
   },
   "duration_seconds": {
     "min": 5,
