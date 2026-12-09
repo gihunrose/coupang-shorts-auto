@@ -17,8 +17,9 @@
   "instagram_account_id": null,
   "affiliate_activity_registration": "pending",
   "catalog": {
-    "strategy": "same hosting; independent Instagram latest-ten view proposed, not implemented",
-    "proposed_path": "/reels/"
+    "strategy": "independent Instagram latest-ten catalog implemented in repository; live deployment unverified",
+    "path": "/reels/",
+    "url": "https://coupang-shorts-auto.gihunrose2.workers.dev/reels/"
   },
   "duration_seconds": {
     "min": 5,
@@ -75,5 +76,28 @@
     "YouTube public trends",
     "manufacturer release information"
   ],
-  "product_claim_policy": "Do not equate another retailer's bestseller with Coupang availability or current Reels virality"
+  "product_claim_policy": "Do not equate another retailer's bestseller with Coupang availability or current Reels virality",
+  "creative_strategy": {
+    "name": "runner_up_reference_first",
+    "reference_window_days": 7,
+    "fallback_window_days": 30,
+    "per_platform_reference_min": 3,
+    "ranking": {
+      "recent_views_velocity": 35,
+      "relative_channel_outperformance": 25,
+      "audience_fit": 20,
+      "purchase_intent": 15,
+      "free_production_fit": 5
+    },
+    "requirements": [
+      "record original URL, publication date, observed views and observation timestamp; unavailable metrics stay null",
+      "compare videos of similar age and audience; use views per day as a proxy, not a verified growth rate",
+      "analyze hook, shot order, product demonstration, camera scale, pacing, CTA",
+      "recreate the functional pattern using independently generated presenter, scene, wording, audio and authorized product materials",
+      "do not download or repost reference footage, reproduce distinctive expression or mimic a real creator's likeness/voice",
+      "no claim of viral status without actual evidence",
+      "review exact product and link before rendering; free quota and publication limits unchanged"
+    ],
+    "success_metric": "eligible cumulative affiliate sales; views and retention are diagnostic"
+  }
 }
