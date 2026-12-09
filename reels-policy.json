@@ -1,0 +1,62 @@
+{
+  "platform": "instagram_reels",
+  "status": "research_and_preproduction_only",
+  "audience": {
+    "country": "KR",
+    "gender": "women",
+    "age_bands": [
+      "20-29",
+      "30-39",
+      "40-49"
+    ]
+  },
+  "proposed_daily_target": 2,
+  "global_free_generation_attempt_limit": 2,
+  "live_generation_enabled": false,
+  "auto_publish": false,
+  "instagram_account_id": null,
+  "affiliate_activity_registration": "pending",
+  "catalog": {
+    "strategy": "same hosting; independent Instagram latest-ten view proposed, not implemented",
+    "proposed_path": "/reels/"
+  },
+  "duration_seconds": {
+    "min": 5,
+    "default": 7,
+    "max": 8
+  },
+  "aspect_ratio": "9:16",
+  "price_preference_krw": [
+    15000,
+    40000
+  ],
+  "content_mix": {
+    "beauty_hair": 35,
+    "home_organization": 25,
+    "fashion_accessories": 20,
+    "kitchen_lifestyle": 15,
+    "seasonal_experiments": 5
+  },
+  "ranking_weights": {
+    "recent_trend_evidence": 30,
+    "purchase_intent": 25,
+    "visual_demo": 20,
+    "trust_price": 15,
+    "free_generation_fit": 10
+  },
+  "requirements": [
+    "verify exact Coupang SKU and issued affiliate link",
+    "verify image rights and commercial AI generation terms",
+    "distinct human-led UGC and honest product demo",
+    "no fabricated testimonials, cosmetic efficacy, fake before/after or fake scarcity",
+    "disclose affiliate advertising and AI; platform-native labels where applicable",
+    "approve exact draft before publish",
+    "register Instagram activity channel and catalog URL before promotion",
+    "free quota shared across platforms; do not increase attempts or invoke paid fallback"
+  ],
+  "suggested_test_times_kst": [
+    "12:10",
+    "20:30"
+  ],
+  "timing_status": "experimental_not_analytics_validated"
+}
