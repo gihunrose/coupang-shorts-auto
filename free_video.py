@@ -66,7 +66,10 @@ def hf(seconds, prompt, target):
     quota = HfApi(token=key).get_zero_gpu_quota()
     if quota.remaining < 150 or quota.overquota_used not in (0, None):
         raise RuntimeError("Insufficient free quota or overquota usage; stop")
-    c = Client(SPACE, hf_token=key, verbose=False)
+    import inspect
+    auth_arg = "token" if "token" in inspect.signature(Client).parameters else "hf_token"
+    c = Client(SPACE, **{auth_arg: key}, verbose=False)
+    print("Gradio authentication argument:", auth_arg)
     schema = c.view_api(return_format="dict", print_info=False)
     endpoints = schema.get("named_endpoints", {})
     if "/generate_video" not in endpoints:
@@ -77,14 +80,18 @@ def hf(seconds, prompt, target):
                 "randomize_seed","height","width"]
     if names != expected:
         raise RuntimeError("Space API changed; no generation performed")
-    result = c.predict(None,prompt,float(seconds),False,42,True,768,432,
+    # Use the official low-resolution portrait preset (512 x 768).
+    result = c.predict(None,prompt,float(seconds),False,42,True,768,512,
                        api_name="/generate_video")
     video = result[0] if isinstance(result,(tuple,list)) else result
     if isinstance(video,dict):
         video = video.get("video")
     if not video or not Path(video).is_file():
         raise RuntimeError("No generated video file")
-    shutil.copyfile(video,target)
+    # The official portrait preset is 2:3. Center-crop to exact 9:16.
+    subprocess.run(["ffmpeg","-v","error","-n","-i",str(video),"-map","0:v:0","-map","0:a:0?",
+        "-vf","crop=432:768,setsar=1","-t",str(seconds),"-c:v","libx264","-pix_fmt","yuv420p",
+        "-c:a","aac","-movflags","+faststart",str(target)],check=True)
 
 def main():
     p=argparse.ArgumentParser()
