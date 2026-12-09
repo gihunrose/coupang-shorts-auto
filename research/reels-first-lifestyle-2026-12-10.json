@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-10",
+  "platform": "instagram_reels",
+  "status": "selected_pending_verified_inputs",
+  "source": {
+    "url": "https://www.hypenow.io/contents/2026-11-30_2026-12-03/analysis-report",
+    "observed_date": "2026-12-07",
+    "sample_post_dates": [
+      "2026-12-01",
+      "2026-12-02"
+    ],
+    "references": [
+      {
+        "handle": "palpal_home",
+        "views": 233779,
+        "relative_mean": 4.908,
+        "pattern": "result first then process"
+      },
+      {
+        "handle": "naneee.zip",
+        "views": 186385,
+        "relative_mean": 19.913,
+        "pattern": "problem and product demonstration"
+      },
+      {
+        "handle": "y.yong_hous",
+        "views": 112445,
+        "relative_mean": 21.492,
+        "pattern": "visible everyday problem and demonstration",
+        "sample_recent_posts": 5
+      }
+    ],
+    "individual_permalink": null,
+    "original_playback_verified": false
+  },
+  "candidates": [
+    {
+      "id": "reels-001-door-seal",
+      "category": "everyday_life",
+      "product_id": "8461715969",
+      "product": "생활톡 35mm 실리콘 문틀 현관문 바람막이 테이프 5m",
+      "product_url": "https://www.coupang.com/vp/products/8461715969",
+      "affiliate_url": "https://link.coupang.com/a/jlQgjvTnwW",
+      "affiliate_verified": false,
+      "product_verified": false,
+      "rights_verified": false,
+      "approved_for_generation": false,
+      "reference": null,
+      "exact_sku_viral_evidence": false,
+      "selection_reason": "winter relevance and preexisting user-issued affiliate link candidate; low unit price limits direct commission; test pipeline not proven revenue winner",
+      "seconds": 7,
+      "aspect_ratio": "9:16",
+      "hook_pattern": "visible_problem_installation",
+      "spoken_line": "문틈 바람이 신경 쓰인다면, 실리콘 문풍지. 제품은 프로필에.",
+      "shots": [
+        {
+          "start": 0,
+          "end": 1.5,
+          "action": "Adult Korean woman points at visible door gap; no fabricated airflow test",
+          "text": "문틈 바람 신경 쓰인다면?"
+        },
+        {
+          "start": 1.5,
+          "end": 5,
+          "action": "Authorized actual product footage or accurate reference-guided installation on clean dry door surface according to instructions; do not misrepresent variant",
+          "text": "틈새에 맞춰 부착"
+        },
+        {
+          "start": 5,
+          "end": 7,
+          "action": "Show actual installed strip and door closing normally; no thermal or savings claims",
+          "text": "상품은 프로필에"
+        }
+      ],
+      "caption": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n겨울철 문틈이 신경 쓰인다면 실리콘 문풍지를 확인해 보세요. 설치 전 문틈 크기와 부착 위치를 확인하세요.\n상품 정보는 프로필 링크에서 확인하세요.\nAI 활용 콘텐츠 · 사용 장면은 연출입니다.\n#하루취향 #겨울생활템 #문풍지 #살림템 #생활용품",
+      "native_ai_label": true,
+      "publish_mode": "regular",
+      "rendered": false,
+      "published": false
+    }
+  ],
+  "blockers": [
+    "affiliate redirect and exact option not verified",
+    "authorized product image/demo footage missing",
+    "free quota and commercial terms not confirmed",
+    "exact draft approval required"
+  ],
+  "paid_credits_used": 0
+}
