@@ -1,0 +1,39 @@
+name: Register confirmed Reel
+on:
+  workflow_dispatch:
+    inputs:
+      receipt:
+        description: Reviewed confirmed Reel receipt JSON (no credentials)
+        type: string
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: shop-catalog-write
+  cancel-in-progress: false
+jobs:
+  register:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test and register receipt
+        env:
+          RECEIPT: ${{ inputs.receipt }}
+        run: |
+          python -m unittest -v test_register_reel
+          printf '%s' "$RECEIPT" > "$RUNNER_TEMP/reel-receipt.json"
+          python register_reel.py "$RUNNER_TEMP/reel-receipt.json" --apply
+          node shop/reels-test.cjs
+      - name: Commit catalog
+        run: |
+          git diff --quiet -- shop/reels/products.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shop/reels/products.json
+          git commit -m "Register confirmed published Reel"
+          git push origin HEAD:main
