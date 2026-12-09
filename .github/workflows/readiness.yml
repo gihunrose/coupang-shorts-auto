@@ -8,7 +8,9 @@ on:
       - test_reference_rank.py
       - reels-policy.json
       - approval_funnel.py
-      - test_approval_funnel test_reference_rank.py
+      - test_approval_funnel.py
+      - register_reel.py
+      - test_register_reel.py
       - research/next-production.json
       - production-policy.json
       - '.github/workflows/readiness.yml'
@@ -29,7 +31,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest -v test_pipeline test_register_product test_shorts_package test_youtube_upload test_coupang_deeplink test_publication_guard test_ugc_batch test_coupang_catalog test_approval_funnel
+      - run: python -m unittest -v test_pipeline test_register_product test_shorts_package test_youtube_upload test_coupang_deeplink test_publication_guard test_ugc_batch test_coupang_catalog test_approval_funnel test_reference_rank test_register_reel
       - run: python pipeline.py | tee readiness.json
       - run: python approval_funnel.py > approval-scenarios.json
       - run: |
