@@ -1,0 +1,33 @@
+name: Daily production readiness
+on:
+  push:
+    paths:
+      - pipeline.py
+      - test_pipeline.py
+      - research/next-production.json
+      - production-policy.json
+      - '.github/workflows/readiness.yml'
+  schedule:
+    - cron: '0 21 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: production-readiness
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_pipeline test_register_product test_shorts_package test_youtube_upload test_coupang_deeplink test_publication_guard test_ugc_batch test_coupang_catalog
+      - run: python pipeline.py | tee readiness.json
+      - run: |
+          echo '### Production readiness (no network generation)' >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat readiness.json >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
