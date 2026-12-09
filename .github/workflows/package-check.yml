@@ -1,0 +1,38 @@
+name: Shorts package render checks
+on:
+  push:
+    paths:
+      - shorts_package.py
+      - test_shorts_package.py
+      - '.github/workflows/package-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_shorts_package
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+          mkdir -p media
+          ffmpeg -v error -f lavfi -i color=c=gray:s=432x768:r=24 -f lavfi -i sine=frequency=440:sample_rate=48000 -t 7 -c:v libx264 -pix_fmt yuv420p -c:a aac media/fixture.mp4
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from shorts_package import build
+          # Synthetic engineering fixture only; not a commercial product or publication.
+          item=dict(id="offline-fixture",product_id="123456789",source="media/fixture.mp4",seconds=7,title="[광고] 내부 테스트 #쇼츠",description="내부 검증용",caption="자막 표시 테스트",affiliate_url="https://link.coupang.com/a/example",rights_verified=True,product_verified=True,affiliate_verified=True,visual_review_passed=True,audio_review_passed=True)
+          print(build(item,Path.cwd()))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-package-fixture
+          path: out/offline-fixture_package/
+          retention-days: 1
