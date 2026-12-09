@@ -4,6 +4,8 @@ on:
     paths:
       - free_video.py
       - ugc.py
+      - ugc_batch.py
+      - test_ugc_batch.py
       - .github/workflows/free-video-test.yml
   workflow_dispatch:
     inputs:
@@ -43,7 +45,8 @@ jobs:
           python-version: '3.12'
       - name: Offline checks
         run: |
-          python -m py_compile free_video.py ugc.py
+          python -m py_compile free_video.py ugc.py ugc_batch.py
+          python -m unittest -v test_ugc_batch
           python free_video.py --provider hf --seconds 7
           python free_video.py --provider agnes --seconds 7
           python -c 'from free_video import payload; assert all(payload(s,"demo")["seconds"]==str(s) for s in range(5,9))'
