@@ -1,5 +1,5 @@
 {
-  "status": "affiliate links received in candidate order; destination and authorized reference images pending",
+  "status": "public product references found; affiliate destinations inaccessible to web lookup; authorized images pending",
   "candidates": [
     {
       "id": "shorts-003",
@@ -17,7 +17,15 @@
       "affiliate_verified": false,
       "product_verified": false,
       "rights_verified": false,
-      "approved_for_generation": false
+      "approved_for_generation": false,
+      "source_urls": [
+        "https://www.coupang.com/vp/products/8461715969"
+      ],
+      "draft_title": "[광고] 문틈 바람이 신경 쓰인다면 #Shorts",
+      "caption": "문틈 바람이 신경 쓰인다면",
+      "affiliate_destination_status": "web_lookup_unavailable",
+      "cta": "프로필 링크에서 상품 확인",
+      "product_reference_status": "public listing/model found; exact variant not matched to affiliate link"
     },
     {
       "id": "shorts-004",
@@ -35,7 +43,15 @@
       "affiliate_verified": false,
       "product_verified": false,
       "rights_verified": false,
-      "approved_for_generation": false
+      "approved_for_generation": false,
+      "source_urls": [
+        "https://www.philips.co.kr/c-p/GC026_00/fabric-shaver/support"
+      ],
+      "draft_title": "[광고] 겨울옷 보풀 관리 #Shorts",
+      "caption": "겨울옷 보풀 정리",
+      "affiliate_destination_status": "web_lookup_unavailable",
+      "cta": "프로필 링크에서 상품 확인",
+      "product_reference_status": "public listing/model found; exact variant not matched to affiliate link"
     }
   ]
 }
