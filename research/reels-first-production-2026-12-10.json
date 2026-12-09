@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-10",
+  "platform": "instagram_reels",
+  "status": "candidate_selected_preproduction_blocked",
+  "sources": [
+    {
+      "url": "https://www.hypenow.io/contents/2026-12-03_2026-12-05-oy-sale-brands/analysis-report",
+      "published_on": "2026-12-09",
+      "posts_window": [
+        "2026-12-03",
+        "2026-12-05"
+      ],
+      "observed_at": null,
+      "views_source": "third-party historical report, not live",
+      "references": [
+        {
+          "url": "https://www.instagram.com/p/Dgge2XMyCcH/",
+          "views": 807447,
+          "relative_mean": 1.21,
+          "format": "Mediheal situation comedy",
+          "published_at": null
+        },
+        {
+          "url": "https://www.instagram.com/p/DghHjkSpvH2/",
+          "views": 92081,
+          "relative_mean": 3.04,
+          "format": "Bringgreen lip balm surprise unboxing",
+          "published_at": null
+        },
+        {
+          "url": "https://www.instagram.com/p/DghYpnoKViM/",
+          "views": 81829,
+          "relative_mean": 2.33,
+          "format": "Just Something brand; exact structure unverified",
+          "published_at": null
+        }
+      ],
+      "original_video_access": false
+    },
+    {
+      "url": "https://www.hypenow.io/contents/2026-11-30_2026-12-03/analysis-report",
+      "format": "problem and demonstration"
+    },
+    {
+      "url": "https://www.hypenow.io/contents/2026-11-18_2026-11-21/analysis-report",
+      "format": "fabric shaver demo, fallback sample"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "reels-001-mediheal-pad",
+      "product": "메디힐 마데카소사이드 흔적 토너 패드 100매입 1개",
+      "category": "beauty",
+      "product_id": "7203978705",
+      "item_id": "27923255503",
+      "product_url": "https://www.coupang.com/vp/products/7203978705",
+      "affiliate_url": null,
+      "affiliate_verified": false,
+      "product_verified": false,
+      "manufacturer_listing_confirmed": true,
+      "manufacturer_url": "https://medihealshop.com/product/마데카소사이드-흔적-토너패드-100매/1710/",
+      "demand_source": "https://www.oliveyoung.co.kr/store/planshop/getPlanShopDetail.do?dispCatNo=500000100019BWI",
+      "price_krw": null,
+      "price_note": "Coupang search cache 17210-18100 KRW from months ago, current price unknown",
+      "rights_verified": false,
+      "approved_for_generation": false,
+      "reference": null,
+      "exact_sku_viral_evidence": false,
+      "hook_pattern": "curiosity_to_real_product_texture",
+      "duration": 7,
+      "aspect_ratio": "9:16",
+      "shots": [
+        {
+          "start": 0,
+          "end": 1.5,
+          "description": "Vanity, presenter holds exact product and opens lid; text 세안 후, 한 장씩"
+        },
+        {
+          "start": 1.5,
+          "end": 5,
+          "description": "Real authorized close-up of one pad lifted, then placed on cheek away from eyes; no efficacy simulation"
+        },
+        {
+          "start": 5,
+          "end": 7,
+          "description": "Exact pack held beside face; product information in profile"
+        }
+      ],
+      "voice": "세안 후 한 장씩, 제품 정보는 프로필에.",
+      "caption": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n세안 후 사용하는 메디힐 마데카소사이드 흔적 토너패드 100매. 제품 정보는 프로필 링크에서 확인하세요.\nAI 활용 콘텐츠 · 사용 장면은 연출입니다.\n#하루취향 #토너패드 #메디힐 #스킨케어 #뷰티템",
+      "native_ai_label": true,
+      "publish_mode": "regular",
+      "suggested_publish_time_kst": "20:30",
+      "rendered": false,
+      "published": false
+    }
+  ],
+  "deferred": [
+    {
+      "product": "Philips GC026/00",
+      "reason": "Official Korean manufacturer page marks discontinued; current affiliate destination and availability unverified"
+    }
+  ],
+  "blockers": [
+    "current exact option availability and price",
+    "issued affiliate link for selected SKU",
+    "authorized actual product image/demo footage",
+    "commercial generation terms and remaining free quota",
+    "exact publication approval"
+  ],
+  "paid_credits_used": 0
+}
