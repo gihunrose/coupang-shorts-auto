@@ -1,0 +1,64 @@
+{
+  "date_kst": "2026-12-10",
+  "status": "trend candidates only; Coupang availability, price, exact SKU, links and rights unverified",
+  "sources": [
+    {
+      "date": "2026-11-30",
+      "url": "https://corp.oliveyoung.com/ko/newsroom/editorial/387",
+      "evidence": "2026 annual awards, purchase period 2025-07 through 2026-06, 1.9e8 receipts, 158 products, 38 categories"
+    },
+    {
+      "date": "2026-12-07",
+      "url": "https://www.yna.co.kr/view/AKR20261207073500030?section=industry%2Findustrial-enterprise",
+      "evidence": "pouch ranked first Daiso Mall annual search"
+    },
+    {
+      "date": "2026-12-07",
+      "url": "https://www.diarypoint.com/news/articleView.html?idxno=7922",
+      "evidence": "Mamicare sea grape skin pack Daiso beauty sales first"
+    },
+    {
+      "date": "2026-12-05",
+      "url": "https://blog.yeoshin.co.kr/blog/olive-young-awards/",
+      "evidence": "UNOVE deep damage treatment, Torriden Dive In serum and solid-in lip essence named category winners in secondary report; date approximate, refer to original for exact publication date"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "reels-001",
+      "category": "fashion_accessories",
+      "product_type": "세워지는 멀티 화장품 파우치",
+      "trend_signal": "pouch annual search rank 1 on Daiso Mall; specific type is editorial candidate",
+      "hook": "가방 속 화장품 찾기 힘들다면",
+      "demo": "open compartments and place makeup items",
+      "affiliate_url": null
+    },
+    {
+      "id": "reels-002",
+      "category": "beauty_hair",
+      "product_type": "어노브 딥 데미지 트리트먼트 EX",
+      "trend_signal": "2026 award secondary reporting",
+      "hook": "겨울 헤어케어 루틴",
+      "demo": "show tube and texture; no hair repair or before-after claims",
+      "affiliate_url": null
+    },
+    {
+      "id": "reels-003",
+      "category": "beauty_hair",
+      "product_type": "토리든 다이브인 세럼",
+      "trend_signal": "2026 award secondary reporting",
+      "hook": "겨울 스킨케어 한 단계",
+      "demo": "show dropper and texture; no invented moisturizing effect",
+      "affiliate_url": null
+    },
+    {
+      "id": "reels-004",
+      "category": "beauty_hair",
+      "product_type": "마미케어 바다포도 스킨팩 80매",
+      "trend_signal": "Daiso beauty sales rank 1 reported Dec 7",
+      "hook": "간단한 아침 스킨케어 루틴",
+      "demo": "show actual pack and pad; no exaggerated efficacy",
+      "affiliate_url": null
+    }
+  ]
+}
