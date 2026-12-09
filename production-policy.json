@@ -57,5 +57,20 @@
     "automated_browser_enabled": false
   },
   "paid_browser_automation": false,
-  "affiliate_api_approval_status": "user_reported_approved_pending_live_authentication"
+  "affiliate_api_approval_status": "user_reported_approved_pending_live_authentication",
+  "approval_metric": "eligible_cumulative_sales_krw",
+  "approval_internal_target_krw": 200000,
+  "approval_status": "not_confirmed",
+  "actual_eligible_sales_krw": null,
+  "approval_phase_price_preference_krw": [
+    15000,
+    40000
+  ],
+  "approval_phase_scoring": {
+    "purchase_intent": 30,
+    "visual_demo": 25,
+    "trust_and_value": 20,
+    "verified_demand": 15,
+    "free_render_fit": 10
+  }
 }
