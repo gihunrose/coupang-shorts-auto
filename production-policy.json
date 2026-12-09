@@ -23,5 +23,20 @@
       "mode": "self_hosted_gpu",
       "url": "https://github.com/Lightricks/LTX-Video"
     }
-  ]
+  ],
+  "target_age": "40–70",
+  "preferred_price_krw": [
+    10000,
+    30000
+  ],
+  "preferred_rating_min": 4.3,
+  "preferred_review_count_min": 100,
+  "rocket_delivery_preferred": true,
+  "duplicate_product_days": 30,
+  "consecutive_category_repeat": false,
+  "affiliate_api_enabled": false,
+  "conversion_path": "channel profile link",
+  "primary_provider": "Hugging Face LTX-2.3 ZeroGPU",
+  "approval_sales_target_krw": 150000,
+  "publication_history": "publication-history.json"
 }
