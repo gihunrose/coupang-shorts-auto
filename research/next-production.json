@@ -1,0 +1,33 @@
+{
+  "status": "awaiting genuine affiliate URLs and authorized reference images",
+  "candidates": [
+    {
+      "id": "shorts-003",
+      "product_id": "8461715969",
+      "product": "생활톡 35mm 실리콘 문틀 현관문 바람막이 테이프 5m",
+      "category": "계절용품",
+      "product_url": "https://www.coupang.com/vp/products/8461715969",
+      "historic_review_count": 901,
+      "seconds": 7,
+      "spoken_line": "문틈 바람, 실리콘 문풍지를 확인해 보세요.",
+      "hook_pattern": "problem_question",
+      "shot": "Korean older adult beside closed door, holds actual product, demonstrates placement according to verified instructions. No simulated thermal test.",
+      "affiliate_url": null,
+      "reference": null
+    },
+    {
+      "id": "shorts-004",
+      "product_id": "4947594003",
+      "product": "필립스 GC026/00 보풀제거기",
+      "category": "의류 관리",
+      "product_url": "https://www.coupang.com/vp/products/4947594003",
+      "historic_review_count": 40668,
+      "seconds": 7,
+      "spoken_line": "겨울옷 보풀, 전동 보풀제거기로 정리해 보세요.",
+      "hook_pattern": "visual_problem",
+      "shot": "Korean older adult with actual device and knit laid flat, demonstrate only manufacturer-approved use with safety guard, no exaggerated result.",
+      "affiliate_url": null,
+      "reference": null
+    }
+  ]
+}
