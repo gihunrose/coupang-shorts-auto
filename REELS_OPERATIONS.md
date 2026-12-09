@@ -11,3 +11,5 @@
 
 ## Launch category strategy (2026-12-10)
 Beauty is deferred at the user's direction until revenue stabilizes and the user explicitly reopens the category. Active candidate mix: everyday life 60%, interior 25%, parenting convenience 15% (proposed launch allocation); 8/4/2 weekly concepts. Prioritize short, honest, visible problem-solving demonstrations and verified affiliate conversion. Do not generate or publish beauty content during launch. Proposed review point: final affiliate approval and four consecutive profitable weeks of verified net commission after returns and costs; no automatic reactivation. Existing catalog remains intact.
+
+- Native generative video only: use LTX-2.3 I2V/T2V or equivalent verified free video model. No GIF, spritesheet, slideshow or still-image MP4 substitute. Inspect temporal motion, product consistency, and speech before approval. Fail closed if free quota or authorization is unavailable.
