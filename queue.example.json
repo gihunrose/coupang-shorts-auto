@@ -1,0 +1,12 @@
+[
+  {
+    "id": "example",
+    "approved": false,
+    "synthetic": true,
+    "rights_verified": false,
+    "product_verified": false,
+    "affiliate_verified": false,
+    "source": "media/example.mp4",
+    "seconds": 7
+  }
+]
