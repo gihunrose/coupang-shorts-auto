@@ -1,0 +1,17 @@
+{
+  "product_id": "",
+  "video_id": "",
+  "published_at": "",
+  "title": "",
+  "product": "",
+  "category": "",
+  "description": "",
+  "hook_pattern": "",
+  "affiliate_url": "",
+  "public_video_verified": false,
+  "affiliate_verified": false,
+  "product_verified": false,
+  "disclosure_verified": false,
+  "ai_label_verified": false,
+  "profile_cta_verified": false
+}
