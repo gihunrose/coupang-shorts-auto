@@ -9,6 +9,6 @@ vidIQ account connected with posting permission; its exact-draft approval proced
 ## Known blockers
 Coupang API keys are not issued; official search/deeplink clients remain disabled. Two candidate links were supplied but destination match and authorized image remain unverified. No bypass, paid fallback, self-clicking, invented links or fabricated publication. Earlier Pickle jobs must be reconciled before any new publisher is enabled.
 ## Links
-Storefront: https://coupang-shorts-auto.gihunrose2.workers.dev
+Storefront: https://pick.harumood.workers.dev
 YouTube: https://www.youtube.com/@kihoonwon-c1m
 Production policy: production-policy.json
