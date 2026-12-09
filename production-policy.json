@@ -45,5 +45,7 @@
   "shop_public_url": "https://coupang-shorts-auto.gihunrose2.workers.dev",
   "shop_hosting": "Cloudflare Workers static assets",
   "shop_deployment_status": "user_confirmed_access",
-  "profile_link_status": "pending_user_registration"
+  "profile_link_status": "user_confirmed_registered",
+  "partners_activity_site_status": "user_confirmed_registered",
+  "shop_registration_mode": "confirmed_publication_receipt"
 }
