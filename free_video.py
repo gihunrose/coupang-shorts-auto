@@ -57,9 +57,9 @@ def agnes(seconds, prompt, target):
             return
     raise RuntimeError("Task timed out; do not resubmit automatically")
 
-def hf(seconds, prompt, target):
+def hf(seconds, prompt, target, reference=None):
     from huggingface_hub import HfApi
-    from gradio_client import Client
+    from gradio_client import Client, handle_file
     key = os.environ.get("HF_TOKEN")
     if not key:
         raise RuntimeError("HF_TOKEN missing")
@@ -81,7 +81,8 @@ def hf(seconds, prompt, target):
     if names != expected:
         raise RuntimeError("Space API changed; no generation performed")
     # Use the official low-resolution portrait preset (512 x 768).
-    result = c.predict(None,prompt,float(seconds),False,42,True,768,512,
+    image = handle_file(str(reference)) if reference is not None else None
+    result = c.predict(image,prompt,float(seconds),False,42,True,768,512,
                        api_name="/generate_video")
     video = result[0] if isinstance(result,(tuple,list)) else result
     if isinstance(video,dict):
