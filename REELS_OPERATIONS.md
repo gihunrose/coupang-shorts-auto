@@ -8,3 +8,6 @@
 - Register via register_reel.py (default validation-only, --apply writes catalog) or manually run the Register confirmed Reel workflow. Review receipt and commit only shop/reels/products.json. Browser shows latest 10 distinct products; no pending/draft items.
 - If generation, permission, quota or publication fails, stop and report; do not duplicate or fabricate records. Verify Cloudflare deploy after catalog update.
 - Test publishing slots 12:10 / 20:30 KST; hypotheses, not proven analytics. Track actual eligible sales, views, retention, saves and shares; unavailable values stay unknown.
+
+## Launch category strategy (2026-12-10)
+Beauty is deferred at the user's direction until revenue stabilizes and the user explicitly reopens the category. Active candidate mix: everyday life 60%, interior 25%, parenting convenience 15% (proposed launch allocation); 8/4/2 weekly concepts. Prioritize short, honest, visible problem-solving demonstrations and verified affiliate conversion. Do not generate or publish beauty content during launch. Proposed review point: final affiliate approval and four consecutive profitable weeks of verified net commission after returns and costs; no automatic reactivation. Existing catalog remains intact.
