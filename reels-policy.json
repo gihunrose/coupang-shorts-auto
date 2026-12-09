@@ -31,11 +31,10 @@
     40000
   ],
   "content_mix": {
-    "beauty_hair": 35,
-    "home_organization": 25,
-    "fashion_accessories": 20,
-    "kitchen_lifestyle": 15,
-    "seasonal_experiments": 5
+    "beauty": 35,
+    "interior": 25,
+    "parenting": 20,
+    "everyday_life": 20
   },
   "ranking_weights": {
     "recent_trend_evidence": 30,
@@ -58,5 +57,23 @@
     "12:10",
     "20:30"
   ],
-  "timing_status": "experimental_not_analytics_validated"
+  "timing_status": "experimental_not_analytics_validated",
+  "category_rules": {
+    "beauty": "Recent Korean beauty awards, new releases, actual review trends; no unsubstantiated efficacy or fake before/after",
+    "interior": "Small-space decor, mood lighting, aesthetic storage; verify dimensions and electrical safety where relevant",
+    "parenting": "Parent-operated convenience goods, organization, outings; no unsafe infant sleep, feeding, restraint or medical demonstrations; verify applicable certifications and recall status before selection",
+    "everyday_life": "Kitchen, cleaning, laundry and organization; visually demonstrable everyday problem solving"
+  },
+  "category_rotation": "14 proposed concepts per week: beauty 5, interior 3, parenting 3, everyday_life 3; adjust based on actual conversion",
+  "trend_window_days": 7,
+  "trend_fallback_days": 30,
+  "trend_sources": [
+    "Olive Young official newsroom",
+    "Daiso official announcements",
+    "Naver DataLab",
+    "public Instagram Reels/Threads",
+    "YouTube public trends",
+    "manufacturer release information"
+  ],
+  "product_claim_policy": "Do not equate another retailer's bestseller with Coupang availability or current Reels virality"
 }
