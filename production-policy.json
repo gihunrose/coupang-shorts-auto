@@ -35,8 +35,12 @@
   "duplicate_product_days": 30,
   "consecutive_category_repeat": false,
   "affiliate_api_enabled": false,
-  "conversion_path": "channel profile link",
+  "conversion_path": "channel profile -> hosted latest-ten product catalog -> original affiliate links",
   "primary_provider": "Hugging Face LTX-2.3 ZeroGPU",
   "approval_sales_target_krw": 150000,
-  "publication_history": "publication-history.json"
+  "publication_history": "publication-history.json",
+  "shop_catalog": "shop/products.json",
+  "shop_max_visible": 10,
+  "shop_published_only": true,
+  "shop_public_url": null
 }
