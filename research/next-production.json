@@ -1,5 +1,5 @@
 {
-  "status": "awaiting genuine affiliate URLs and authorized reference images",
+  "status": "affiliate links received in candidate order; destination and authorized reference images pending",
   "candidates": [
     {
       "id": "shorts-003",
@@ -12,8 +12,12 @@
       "spoken_line": "문틈 바람, 실리콘 문풍지를 확인해 보세요.",
       "hook_pattern": "problem_question",
       "shot": "Korean older adult beside closed door, holds actual product, demonstrates placement according to verified instructions. No simulated thermal test.",
-      "affiliate_url": null,
-      "reference": null
+      "affiliate_url": "https://link.coupang.com/a/jlQgjvTnwW",
+      "reference": null,
+      "affiliate_verified": false,
+      "product_verified": false,
+      "rights_verified": false,
+      "approved_for_generation": false
     },
     {
       "id": "shorts-004",
@@ -26,8 +30,12 @@
       "spoken_line": "겨울옷 보풀, 전동 보풀제거기로 정리해 보세요.",
       "hook_pattern": "visual_problem",
       "shot": "Korean older adult with actual device and knit laid flat, demonstrate only manufacturer-approved use with safety guard, no exaggerated result.",
-      "affiliate_url": null,
-      "reference": null
+      "affiliate_url": "https://link.coupang.com/a/jlQhk6Jzcy",
+      "reference": null,
+      "affiliate_verified": false,
+      "product_verified": false,
+      "rights_verified": false,
+      "approved_for_generation": false
     }
   ]
 }
