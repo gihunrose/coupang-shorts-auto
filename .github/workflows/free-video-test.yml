@@ -12,6 +12,8 @@ on:
       - test_publication_guard.py
       - register_product.py
       - test_register_product.py
+      - coupang_deeplink.py
+      - test_coupang_deeplink.py
       - .github/workflows/free-video-test.yml
   workflow_dispatch:
     inputs:
@@ -52,7 +54,7 @@ jobs:
       - name: Offline checks
         run: |
           python -m py_compile free_video.py ugc.py ugc_batch.py
-          python -m unittest -v test_ugc_batch test_coupang_catalog test_publication_guard test_register_product
+          python -m unittest -v test_ugc_batch test_coupang_catalog test_publication_guard test_register_product test_coupang_deeplink
           python free_video.py --provider hf --seconds 7
           python free_video.py --provider agnes --seconds 7
           python -c 'from free_video import payload; assert all(payload(s,"demo")["seconds"]==str(s) for s in range(5,9))'
