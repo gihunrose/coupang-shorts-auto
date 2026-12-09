@@ -62,6 +62,8 @@ def main():
     p.add_argument("--limit",type=int,default=3)
     p.add_argument("--live",action="store_true")
     a=p.parse_args()
+    if a.live and json.loads(Path(__file__).with_name("production-policy.json").read_text()).get("affiliate_api_enabled") is not True:
+        p.error("API disabled until credentials and official access are verified")
     data=search(a.keyword,a.limit,a.live)
     if not a.live:
         print(json.dumps(data,ensure_ascii=False))
