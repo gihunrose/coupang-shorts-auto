@@ -126,5 +126,15 @@
     "reason": "User requested postponement until revenue stabilizes",
     "reactivation": "Explicit user approval after review of actual sustained eligible revenue; no automatic reactivation",
     "proposed_review_criteria": "Final affiliate approval and four consecutive profitable weeks, with verified net commissions after returns and costs; proposal only"
+  },
+  "video_generation": {
+    "required": "native temporal video generation (image-to-video or text-to-video)",
+    "preferred": "LTX-2.3 ZeroGPU",
+    "forbidden": [
+      "GIF or spritesheet montage",
+      "still image slideshow converted to MP4"
+    ],
+    "output": "5–8s 9:16 MP4; actual motion, reviewed product fidelity, audio and disclosure",
+    "paid_fallback": false
   }
 }
