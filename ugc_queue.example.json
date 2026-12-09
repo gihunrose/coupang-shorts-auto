@@ -1,0 +1,14 @@
+[
+  {
+    "id": "sku001_v1",
+    "product_name": "실제 상품명",
+    "reference": "media/sku001_approved_first_frame.jpg",
+    "spoken_line": "제품을 고를 때 이 기능을 확인해 보세요.",
+    "seconds": 7,
+    "affiliate_url": "https://link.coupang.com/REPLACE_WITH_ISSUED_LINK",
+    "rights_verified": false,
+    "product_verified": false,
+    "affiliate_verified": false,
+    "approved_for_generation": false
+  }
+]
