@@ -1,0 +1,38 @@
+name: Register confirmed published product
+on:
+  workflow_dispatch:
+    inputs:
+      receipt:
+        description: Reviewed publication receipt JSON (no credentials)
+        type: string
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: shop-catalog-write
+  cancel-in-progress: false
+jobs:
+  register:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate and register receipt
+        env:
+          RECEIPT: ${{ inputs.receipt }}
+        run: |
+          printf '%s' "$RECEIPT" > "$RUNNER_TEMP/receipt.json"
+          python register_product.py "$RUNNER_TEMP/receipt.json" --apply
+          node shop/test.cjs
+      - name: Commit both records
+        run: |
+          git diff --quiet -- shop/products.json publication-history.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shop/products.json publication-history.json
+          git commit -m "Register confirmed published product"
+          git push origin HEAD:main
