@@ -1,6 +1,6 @@
 {
   "platform": "instagram_reels",
-  "status": "research_and_preproduction_only",
+  "status": "connected_approval_gated_preproduction",
   "audience": {
     "country": "KR",
     "gender": "women",
@@ -15,9 +15,9 @@
   "live_generation_enabled": false,
   "auto_publish": false,
   "instagram_account_id": null,
-  "affiliate_activity_registration": "pending",
+  "affiliate_activity_registration": "user_confirmed",
   "catalog": {
-    "strategy": "independent Instagram latest-ten catalog implemented in repository; live deployment unverified",
+    "strategy": "independent Instagram latest-ten catalog; user confirmed live access; register only confirmed public receipt",
     "path": "/reels/",
     "url": "https://pick.harumood.workers.dev/reels/"
   },
@@ -99,5 +99,20 @@
       "review exact product and link before rendering; free quota and publication limits unchanged"
     ],
     "success_metric": "eligible cumulative affiliate sales; views and retention are diagnostic"
+  },
+  "instagram_username": "haru.moodpick",
+  "brand": "하루취향",
+  "instagram_connection": {
+    "provider": "vidIQ",
+    "oauth_active": true,
+    "can_publish": true,
+    "verified_on": "2026-12-10",
+    "account_id_storage": "resolve from authenticated account list at runtime; not committed"
+  },
+  "publication": {
+    "provider": "vidIQ",
+    "exact_approval_required": true,
+    "paid_fallback": false,
+    "unattended": false
   }
 }
