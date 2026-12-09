@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-10",
+  "status": "research_candidates_only",
+  "weights": {
+    "demand": 30,
+    "shortform": 25,
+    "visual_demo": 20,
+    "conversion": 15,
+    "render_fit": 10
+  },
+  "daily_target": 2,
+  "selection": [
+    {
+      "rank": 1,
+      "category": "투명 실리콘 외풍차단 문풍지",
+      "score": 93,
+      "dimensions": [
+        28,
+        24,
+        19,
+        14,
+        8
+      ],
+      "query": "투명 실리콘 외풍차단 문풍지",
+      "spoken_line": "창문 틈새 바람, 투명 문풍지로 막아보세요.",
+      "shot": "Korean adult presenter by window; close-up of authorized real product applied along window frame; presenter holds roll. Do not fabricate airflow or thermal test.",
+      "source_urls": [
+        "https://rankingbox.kr/best/household",
+        "https://ranktube.co.kr/channel/UCx8uFUihkZnQRU6lVJXs7Dg",
+        "https://ads.coupang.com/trends/72"
+      ],
+      "source_note": "Third-party household ranking and 2026-11-28 similar short-form public view count; not official product sales rank.",
+      "seconds": 7,
+      "sku": null,
+      "affiliate_url": null,
+      "reference": null,
+      "rights_verified": false,
+      "product_verified": false,
+      "affiliate_verified": false,
+      "approved_for_generation": false
+    },
+    {
+      "rank": 2,
+      "category": "충전식 전동 보풀제거기",
+      "score": 91,
+      "dimensions": [
+        26,
+        23,
+        20,
+        14,
+        8
+      ],
+      "query": "충전식 전동 보풀제거기",
+      "spoken_line": "니트에 생긴 보풀, 전동 보풀제거기로 정리해 보세요.",
+      "shot": "Korean adult holding exact authorized lint remover beside knit sweater; show only verified real operation with guard in place; no invented before-after performance.",
+      "source_urls": [
+        "https://somethingo.co.kr/shorts-picks/",
+        "https://nexticon.kr/channel/UCko-Vn5QvZAsWr3d4YvoSKg"
+      ],
+      "source_note": "Recent creator examples, not verified sales or product performance.",
+      "seconds": 7,
+      "sku": null,
+      "affiliate_url": null,
+      "reference": null,
+      "rights_verified": false,
+      "product_verified": false,
+      "affiliate_verified": false,
+      "approved_for_generation": false
+    },
+    {
+      "rank": 3,
+      "category": "후드형 넥워머",
+      "score": 88,
+      "dimensions": [
+        28,
+        20,
+        18,
+        13,
+        9
+      ],
+      "source_urls": [
+        "https://zeonroom.com/winter-search-keywords/"
+      ],
+      "seconds": 7,
+      "sku": null,
+      "affiliate_url": null,
+      "reference": null,
+      "rights_verified": false,
+      "product_verified": false,
+      "affiliate_verified": false,
+      "approved_for_generation": false
+    },
+    {
+      "rank": 4,
+      "category": "포켓형 핫팩",
+      "score": 84,
+      "dimensions": [
+        29,
+        19,
+        15,
+        14,
+        7
+      ],
+      "source_urls": [
+        "https://rankingbox.kr/best/household"
+      ],
+      "seconds": 7,
+      "sku": null,
+      "affiliate_url": null,
+      "reference": null,
+      "rights_verified": false,
+      "product_verified": false,
+      "affiliate_verified": false,
+      "approved_for_generation": false
+    }
+  ]
+}
