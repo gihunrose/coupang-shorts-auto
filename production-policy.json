@@ -47,5 +47,12 @@
   "shop_deployment_status": "user_confirmed_access",
   "profile_link_status": "user_confirmed_registered",
   "partners_activity_site_status": "user_confirmed_registered",
-  "shop_registration_mode": "confirmed_publication_receipt"
+  "shop_registration_mode": "confirmed_publication_receipt",
+  "affiliate_link_strategy": {
+    "pre_approval": "authorized signed-in browser, official link creation UI only, when permitted; stop if login, policy denial or unavailable",
+    "post_approval": "official Partners API after explicit approval and credential setup",
+    "manual_link_request": "exception only",
+    "auto_click_affiliate_links": false
+  },
+  "paid_browser_automation": false
 }
