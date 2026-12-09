@@ -85,5 +85,14 @@
     "free quota and commercial terms not confirmed",
     "exact draft approval required"
   ],
-  "paid_credits_used": 0
+  "paid_credits_used": 0,
+  "verification": {
+    "date": "2026-12-10",
+    "listing_search": "Product family 8461715969 and 35mm/5m confirmed in cached public Coupang search; multiple pack options; current price and stock unknown.",
+    "affiliate_redirect": "Public web open unavailable; TinyFish reported bot_blocked for short link and listing; no further access attempts.",
+    "source_rights": "No authorized product photo or footage supplied.",
+    "generation_model": "LTX-2.3 model card refers to community license; official help describes free open weights subject to commercial threshold; ZeroGPU has limited free quota; account remaining quota and Space-specific terms not verified.",
+    "generation_attempted": false,
+    "required_user_input": "Open own issued affiliate link; provide screenshot of exact product option and a product reference photo authorized for commercial content, or owned footage."
+  }
 }
