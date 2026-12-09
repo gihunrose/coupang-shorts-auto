@@ -1,0 +1,9 @@
+{
+  "name": "coupang-shorts-auto",
+  "compatibility_date": "2026-12-10",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./shop",
+    "not_found_handling": "404-page"
+  }
+}
