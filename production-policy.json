@@ -49,10 +49,12 @@
   "partners_activity_site_status": "user_confirmed_registered",
   "shop_registration_mode": "confirmed_publication_receipt",
   "affiliate_link_strategy": {
-    "pre_approval": "authorized signed-in browser, official link creation UI only, when permitted; stop if login, policy denial or unavailable",
-    "post_approval": "official Partners API after explicit approval and credential setup",
+    "pre_approval": "user-issued official links or explicit provider-approved API exception only; no unauthorized automated access",
+    "post_approval": "official Partners API after permission and credential setup",
     "manual_link_request": "exception only",
-    "auto_click_affiliate_links": false
+    "auto_click_affiliate_links": false,
+    "policy_review_date": "2026-12-10",
+    "automated_browser_enabled": false
   },
   "paid_browser_automation": false
 }
