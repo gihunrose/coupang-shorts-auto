@@ -4,8 +4,11 @@ on:
     paths:
       - pipeline.py
       - test_pipeline.py
+      - reference_rank.py
+      - test_reference_rank.py
+      - reels-policy.json
       - approval_funnel.py
-      - test_approval_funnel.py
+      - test_approval_funnel test_reference_rank.py
       - research/next-production.json
       - production-policy.json
       - '.github/workflows/readiness.yml'
