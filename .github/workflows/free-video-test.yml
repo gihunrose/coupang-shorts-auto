@@ -1,0 +1,80 @@
+name: Free video smoke test
+on:
+  push:
+    paths:
+      - free_video.py
+      - ugc.py
+      - .github/workflows/free-video-test.yml
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: Provider to test
+        type: choice
+        options:
+          - hf
+          - agnes
+        default: hf
+      seconds:
+        description: Video length (5–8)
+        type: choice
+        options:
+          - '5'
+          - '6'
+          - '7'
+          - '8'
+        default: '7'
+      live:
+        description: Confirm zero-price eligibility, no billing or overage, permitted use; run ONE live generation
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: free-video-smoke-test
+  cancel-in-progress: false
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline checks
+        run: |
+          python -m py_compile free_video.py ugc.py
+          python free_video.py --provider hf --seconds 7
+          python free_video.py --provider agnes --seconds 7
+          python -c 'from free_video import payload; assert all(payload(s,"demo")["seconds"]==str(s) for s in range(5,9))'
+          if python free_video.py --provider hf --seconds 9; then exit 1; fi
+          if python free_video.py --provider agnes --seconds 7 --live; then exit 1; fi
+  live:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.live && github.ref == 'refs/heads/main' }}
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r requirements-free.txt
+      - name: One generation only; stop on any error
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          PROVIDER: ${{ inputs.provider }}
+          SECONDS_REQUESTED: ${{ inputs.seconds }}
+        run: |
+          python free_video.py --provider "$PROVIDER" --seconds "$SECONDS_REQUESTED" --live --confirm-free-account
+      - name: Save non-commercial generic test video for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: ugc-smoke-test
+          path: media/test_*.mp4
+          retention-days: 1
+          if-no-files-found: error
