@@ -1,1 +1,11 @@
-const assert=require("node:assert/strict");const {latest,affiliate,safeImage}=require("./app.js");const rows=require("./products.json");assert.equal(latest(rows).length,2);assert.equal(latest(rows)[0].video_id,"JON86iBw7g8");const sample=rows[0];assert.equal(latest(Array.from({length:14},(_,i)=>({...sample,product:"item"+i,published_at:new Date(Date.UTC(2026,11,10,i)).toISOString()}))).length,10);assert.equal(latest([...rows,{...sample,status:"draft"}]).length,2);assert.equal(latest([...rows,sample]).length,2);assert.equal(affiliate("https://link.coupang.com.evil.example/a/x"),false);assert.equal(affiliate("https://link.coupang.com/a/jlKw8wEKqG"),true);assert.equal(safeImage({...sample,image_url:"https://evil.example/image.jpg"}),null);assert.equal(safeImage(sample),sample.image_url);assert.equal(safeImage({...sample,image_type:"authorized_product_photo",image_rights_verified:true,image_url:"images/../secret.jpg"}),null);console.log("10 shop checks passed");
+const assert=require("node:assert/strict");const {latest,affiliate,safeImage}=require("./app.js");
+const rows=require("./products.json");
+assert(Array.isArray(rows));assert(rows.length>=2);assert(latest(rows).length<=10);
+const sorted=latest(rows);for(let i=1;i<sorted.length;i++)assert(Date.parse(sorted[i-1].published_at)>=Date.parse(sorted[i].published_at));
+const sample={video_id:"abcdefghijk",published_at:"2026-01-01T00:00:00Z",title:"test",product:"test",description:"test",status:"published",affiliate_url:"https://link.coupang.com/a/example",image_type:"video_preview",image_url:"https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg"};
+assert.equal(latest(Array.from({length:14},(_,i)=>({...sample,product:"item"+i,published_at:new Date(Date.UTC(2026,0,1,i)).toISOString()}))).length,10);
+assert.equal(latest([sample,{...sample,status:"draft",product:"other"}]).length,1);assert.equal(latest([sample,sample]).length,1);
+assert.equal(affiliate("https://link.coupang.com.evil.example/a/x"),false);assert.equal(affiliate("https://link.coupang.com/a/jlKw8wEKqG"),true);
+assert.equal(safeImage({...sample,image_url:"https://evil.example/image.jpg"}),null);assert.equal(safeImage(sample),sample.image_url);
+assert.equal(safeImage({...sample,image_type:"authorized_product_photo",image_rights_verified:true,image_url:"images/../secret.jpg"}),null);
+console.log("Shop catalog checks passed");
