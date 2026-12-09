@@ -1,0 +1,66 @@
+name: Hugging Face authentication check
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hf-auth-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hf-auth-check
+  cancel-in-progress: false
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-free.txt
+      - name: Verify secret, identity, free quota and API without generating
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DISABLE_TELEMETRY: '1'
+        run: |
+          python - <<'PY'
+          import os, inspect
+          from huggingface_hub import HfApi
+          from gradio_client import Client
+          token = os.environ.get("HF_TOKEN", "")
+          if not token:
+              raise SystemExit("HF_TOKEN: MISSING; add repository Actions secret")
+          print("HF_TOKEN: PRESENT")
+          api = HfApi(token=token)
+          try:
+              api.whoami()
+          except Exception as e:
+              print("AUTH: FAIL", type(e).__name__, getattr(getattr(e,"response",None),"status_code",None))
+              raise SystemExit(1) from None
+          print("AUTH: PASS")
+          try:
+              q=api.get_zero_gpu_quota()
+              print("QUOTA: base=",q.base,"remaining=",q.remaining,"overquota_used=",q.overquota_used)
+          except Exception as e:
+              print("QUOTA: FAIL",type(e).__name__,getattr(getattr(e,"response",None),"status_code",None))
+              raise SystemExit(1) from None
+          try:
+              arg="token" if "token" in inspect.signature(Client).parameters else "hf_token"
+              c=Client("Lightricks/LTX-2-3", **{arg:token}, verbose=False)
+              schema=c.view_api(return_format="dict",print_info=False)
+              p=schema["named_endpoints"]["/generate_video"]["parameters"]
+              names=[x["parameter_name"] for x in p]
+              print("API PARAMETERS:",names)
+              if names!=["input_image","prompt","duration","enhance_prompt","seed","randomize_seed","height","width"]:
+                  raise ValueError("API changed")
+          except Exception as e:
+              print("API: FAIL",type(e).__name__)
+              raise SystemExit(1) from None
+          print("API: PASS")
+          print("GENERATION: NOT ATTEMPTED")
+          if q.remaining<150 or q.overquota_used not in (0,None):
+              raise SystemExit("FREE QUOTA: NOT READY")
+          print("FREE QUOTA: READY (minimum 150 seconds; billing eligibility still requires confirmation)")
+          PY
