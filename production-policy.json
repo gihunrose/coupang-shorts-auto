@@ -42,7 +42,7 @@
   "shop_catalog": "shop/products.json",
   "shop_max_visible": 10,
   "shop_published_only": true,
-  "shop_public_url": "https://coupang-shorts-auto.gihunrose2.workers.dev",
+  "shop_public_url": "https://pick.harumood.workers.dev",
   "shop_hosting": "Cloudflare Workers static assets",
   "shop_deployment_status": "user_confirmed_access",
   "profile_link_status": "user_confirmed_registered",
