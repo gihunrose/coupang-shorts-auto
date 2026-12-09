@@ -4,6 +4,9 @@ on:
     paths:
       - shorts_package.py
       - test_shorts_package.py
+      - youtube_authorize.py
+      - youtube_private_upload.py
+      - test_youtube_upload.py
       - '.github/workflows/package-check.yml'
   workflow_dispatch:
 permissions:
@@ -17,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest -v test_shorts_package
+      - run: python -m unittest -v test_shorts_package test_youtube_upload
       - run: |
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg fonts-noto-cjk
