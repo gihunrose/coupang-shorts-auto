@@ -50,11 +50,12 @@
   "shop_registration_mode": "confirmed_publication_receipt",
   "affiliate_link_strategy": {
     "pre_approval": "user-issued official links or explicit provider-approved API exception only; no unauthorized automated access",
-    "post_approval": "official Partners API after permission and credential setup",
+    "post_approval": "official Partners API; enable after credentials are registered and one authenticated test succeeds",
     "manual_link_request": "exception only",
     "auto_click_affiliate_links": false,
     "policy_review_date": "2026-12-10",
     "automated_browser_enabled": false
   },
-  "paid_browser_automation": false
+  "paid_browser_automation": false,
+  "affiliate_api_approval_status": "user_reported_approved_pending_live_authentication"
 }
