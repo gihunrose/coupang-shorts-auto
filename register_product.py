@@ -1,0 +1,69 @@
+"""Import a reviewed public-video receipt; no uploading or network access.
+Run in a clean git checkout and commit BOTH JSON files together.
+The receipt records human confirmation, not an API proof of publication.
+"""
+import argparse
+import datetime as dt
+import json
+import re
+from pathlib import Path
+from urllib.parse import urlsplit
+from publication_guard import blockers, SEOUL
+
+DISCLOSURE="이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+def checked(receipt,root):
+    for k in ("public_video_verified","affiliate_verified","product_verified","disclosure_verified","ai_label_verified","profile_cta_verified"):
+        if receipt.get(k) is not True:
+            raise ValueError("Missing review: "+k)
+    for k,limit in (("title",80),("product",140),("category",40),("description",300),("hook_pattern",80)):
+        if not isinstance(receipt.get(k),str) or not 0<len(receipt[k].strip())<=limit:
+            raise ValueError("Missing/invalid "+k)
+    pid=str(receipt.get("product_id",""))
+    vid=receipt.get("video_id","")
+    if not re.fullmatch(r"[0-9]{5,20}",pid) or not re.fullmatch(r"[A-Za-z0-9_-]{11}",vid):
+        raise ValueError("Invalid product or video id")
+    u=urlsplit(receipt["affiliate_url"])
+    if u.scheme!="https" or u.netloc!="link.coupang.com" or not re.fullmatch(r"/a/[A-Za-z0-9_-]+/?",u.path) or u.query or u.fragment:
+        raise ValueError("Expected original issued affiliate link")
+    t=dt.datetime.fromisoformat(receipt["published_at"])
+    if t.tzinfo is None or t>dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=2):
+        raise ValueError("Expected confirmed publication timestamp")
+    image=receipt.get("image_url")
+    if image:
+        if receipt.get("image_rights_verified") is not True or not re.fullmatch(r"images/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)",image):
+            raise ValueError("Authorized local photo required")
+        p=(root/"shop"/image).resolve()
+        if not p.is_relative_to((root/"shop/images").resolve()) or not p.is_file():
+            raise ValueError("Missing authorized photo")
+    return dict(product_id=pid,video_id=vid,published_at=t.astimezone(SEOUL).isoformat(),title=receipt["title"],product=receipt["product"],category=receipt["category"],description=receipt["description"],hook_pattern=receipt["hook_pattern"],affiliate_url=receipt["affiliate_url"],image_type="authorized_product_photo" if image else "video_preview",image_rights_verified=bool(image),image_url=image or "https://i.ytimg.com/vi/"+vid+"/hqdefault.jpg",status="published")
+def prepare(receipt,catalog,history,root):
+    row=checked(receipt,root)
+    existing=[x for x in catalog if x["video_id"]==row["video_id"]]
+    h=[x for x in history if x["video_id"]==row["video_id"]]
+    if existing or h:
+        if len(existing)==len(h)==1 and existing[0]==row and all(h[0].get(k)==row[k] for k in ("video_id","product_id","published_at","product","category","hook_pattern","status")):
+            return catalog,history,False
+        raise ValueError("Existing video conflicts or incomplete history; reconcile manually")
+    stamp=dt.datetime.fromisoformat(row["published_at"])
+    # Reject backdated receipt if a later publication is already recorded.
+    if any(dt.datetime.fromisoformat(r["published_at"])>stamp for r in history):
+        raise ValueError("Out-of-order receipt; reconcile chronological history")
+    issues=blockers(row,history,stamp)
+    if issues: raise ValueError("; ".join(issues))
+    hrow={k:row[k] for k in ("video_id","product_id","published_at","product","category","hook_pattern","status")}
+    return sorted([*catalog,row],key=lambda r:dt.datetime.fromisoformat(r["published_at"]),reverse=True),[*history,hrow],True
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("receipt",type=Path)
+    p.add_argument("--apply",action="store_true")
+    a=p.parse_args()
+    root=Path(__file__).resolve().parent
+    cp=root/"shop/products.json"; hp=root/"publication-history.json"
+    c,h,changed=prepare(json.loads(a.receipt.read_text(encoding="utf-8")),json.loads(cp.read_text(encoding="utf-8")),json.loads(hp.read_text(encoding="utf-8")),root)
+    if a.apply and changed:
+        # Atomicity at Git commit level: both files must be committed together.
+        cp.write_text(json.dumps(c,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        hp.write_text(json.dumps(h,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({"valid":True,"changed":changed,"applied":a.apply and changed,"catalog_count":len(c),"visible_max":10}))
+if __name__=="__main__":main()
