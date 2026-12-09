@@ -32,10 +32,10 @@
     40000
   ],
   "content_mix": {
-    "beauty": 35,
+    "beauty": 0,
+    "everyday_life": 60,
     "interior": 25,
-    "parenting": 20,
-    "everyday_life": 20
+    "parenting": 15
   },
   "ranking_weights": {
     "recent_trend_evidence": 30,
@@ -52,7 +52,8 @@
     "disclose affiliate advertising and AI; platform-native labels where applicable",
     "approve exact draft before publish",
     "register Instagram activity channel and catalog URL before promotion",
-    "free quota shared across platforms; do not increase attempts or invoke paid fallback"
+    "free quota shared across platforms; do not increase attempts or invoke paid fallback",
+    "Exclude beauty candidates from active research, generation and publishing until user explicitly reopens beauty"
   ],
   "suggested_test_times_kst": [
     "12:10",
@@ -65,11 +66,10 @@
     "parenting": "Parent-operated convenience goods, organization, outings; no unsafe infant sleep, feeding, restraint or medical demonstrations; verify applicable certifications and recall status before selection",
     "everyday_life": "Kitchen, cleaning, laundry and organization; visually demonstrable everyday problem solving"
   },
-  "category_rotation": "14 proposed concepts per week: beauty 5, interior 3, parenting 3, everyday_life 3; adjust based on actual conversion",
+  "category_rotation": "14 proposed concepts/week: everyday_life 8, interior 4, parenting 2; beauty excluded",
   "trend_window_days": 7,
   "trend_fallback_days": 30,
   "trend_sources": [
-    "Olive Young official newsroom",
     "Daiso official announcements",
     "Naver DataLab",
     "public Instagram Reels/Threads",
@@ -114,5 +114,17 @@
     "exact_approval_required": true,
     "paid_fallback": false,
     "unattended": false
+  },
+  "future_category_mix": {
+    "beauty": 35,
+    "interior": 25,
+    "parenting": 20,
+    "everyday_life": 20
+  },
+  "beauty_gate": {
+    "enabled": false,
+    "reason": "User requested postponement until revenue stabilizes",
+    "reactivation": "Explicit user approval after review of actual sustained eligible revenue; no automatic reactivation",
+    "proposed_review_criteria": "Final affiliate approval and four consecutive profitable weeks, with verified net commissions after returns and costs; proposal only"
   }
 }
