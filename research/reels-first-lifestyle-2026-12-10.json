@@ -1,7 +1,7 @@
 {
   "date": "2026-12-10",
   "platform": "instagram_reels",
-  "status": "selected_pending_verified_inputs",
+  "status": "replacement_link_reference_reviewed_preproduction",
   "source": {
     "url": "https://www.hypenow.io/contents/2026-11-30_2026-12-03/analysis-report",
     "observed_date": "2026-12-07",
@@ -34,6 +34,78 @@
     "original_playback_verified": false
   },
   "candidates": [
+    {
+      "id": "reels-001-dual-wing-seal",
+      "category": "everyday_life",
+      "product_id": null,
+      "product": "듀얼 날개형 2중 구조 문풍지 (정확한 판매 상품명·옵션 미확인)",
+      "product_url": null,
+      "affiliate_url": "https://link.coupang.com/a/jlXA8MauhE",
+      "affiliate_verified": false,
+      "product_verified": false,
+      "rights_verified": false,
+      "approved_for_generation": false,
+      "reference": null,
+      "exact_sku_viral_evidence": false,
+      "selection_reason": "User supplied replacement link and detailed product images; geometry and installation steps reviewed; exact SKU and price not established.",
+      "seconds": 7,
+      "aspect_ratio": "9:16",
+      "hook_pattern": "visible_problem_installation",
+      "spoken_line": "창문 틈이 신경 쓰인다면? 잘라 붙이는 문풍지. 상품은 프로필에.",
+      "shots": [
+        {
+          "start": 0,
+          "end": 1.5,
+          "action": "Point to window seam",
+          "text": "창문 틈, 신경 쓰인다면?"
+        },
+        {
+          "start": 1.5,
+          "end": 3.2,
+          "action": "Peel backing of precut gray strip",
+          "text": "필름을 떼고"
+        },
+        {
+          "start": 3.2,
+          "end": 5,
+          "action": "Press along clean frame seam",
+          "text": "틈새에 맞춰 부착"
+        },
+        {
+          "start": 5,
+          "end": 7,
+          "action": "Show finished installation and normal closure",
+          "text": "상품은 프로필에"
+        }
+      ],
+      "caption": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n겨울철 창문 틈이 신경 쓰인다면? 길이에 맞춰 잘라 붙이는 듀얼 날개형 문풍지. 설치 전 틈새 크기와 부착 위치를 확인하세요.\n상품 정보는 프로필 링크에서 확인하세요.\nAI 활용 콘텐츠 · 사용 장면은 연출입니다.\n#하루취향 #겨울생활템 #문풍지 #살림템 #생활용품",
+      "native_ai_label": true,
+      "publish_mode": "regular",
+      "rendered": false,
+      "published": false,
+      "material_claims_from_listing": [
+        "폴리에틸렌 외부 보호층",
+        "발포 폴리우레탄 충진재"
+      ],
+      "generation_prompt": "Create a 7-second 9:16 photorealistic Korean lifestyle UGC concept, in a bright Korean apartment with a white window frame and soft winter daylight. Fictional Korean woman in her 30s wearing a cream knit sweater. The product is an opaque light-gray textured flexible window weatherstrip, with a white cellular foam core, two flat lateral wings around a raised curved center and white peel-off adhesive backing. Preserve its same shape, color, scale and texture in every shot. 0–1.5s: medium close-up, woman points to the visible seam of a closed white window frame. 1.5–3.2s: close-up of hands peeling the white release liner from a pre-cut strip, on a clean dry surface. 3.2–5s: press the strip neatly along the frame seam without covering drainage or locking hardware. 5–7s: show the installed strip and the woman checking normal window closure. Natural realistic hands and camera motion, subtle room sound, no simulated performance tests, no temperature graphics, no logos, no on-screen generated text, no unverified waterproofing or condensation prevention claims. Add Korean captions separately in postproduction. Visual description based on user-provided listing screenshots; use only authorized product references for final commercial rendering.",
+      "thumbnail_text": "창문 틈, 이렇게 붙여요"
+    }
+  ],
+  "blockers": [
+    "Exact destination product ID and selected option",
+    "Commercial rights for final reference media",
+    "Current free quota and applicable model/host commercial terms",
+    "Exact final video and caption approval"
+  ],
+  "paid_credits_used": 0,
+  "verification": {
+    "date": "2026-12-10",
+    "affiliate_redirect": "New user-provided link timed out in TinyFish; exact SKU not established.",
+    "visual_reference": "User supplied listing screenshots of textured gray and cream dual-wing foam weatherstrip and installation steps; not proof of commercial media rights or independent performance.",
+    "generation_model": "Free quota and commercial generation terms not confirmed for live execution.",
+    "generation_attempted": false
+  },
+  "superseded_candidates": [
     {
       "id": "reels-001-door-seal",
       "category": "everyday_life",
@@ -76,23 +148,8 @@
       "native_ai_label": true,
       "publish_mode": "regular",
       "rendered": false,
-      "published": false
+      "published": false,
+      "status": "superseded_for_this_reel"
     }
-  ],
-  "blockers": [
-    "affiliate redirect and exact option not verified",
-    "authorized product image/demo footage missing",
-    "free quota and commercial terms not confirmed",
-    "exact draft approval required"
-  ],
-  "paid_credits_used": 0,
-  "verification": {
-    "date": "2026-12-10",
-    "listing_search": "Product family 8461715969 and 35mm/5m confirmed in cached public Coupang search; multiple pack options; current price and stock unknown.",
-    "affiliate_redirect": "Public web open unavailable; TinyFish reported bot_blocked for short link and listing; no further access attempts.",
-    "source_rights": "No authorized product photo or footage supplied.",
-    "generation_model": "LTX-2.3 model card refers to community license; official help describes free open weights subject to commercial threshold; ZeroGPU has limited free quota; account remaining quota and Space-specific terms not verified.",
-    "generation_attempted": false,
-    "required_user_input": "Open own issued affiliate link; provide screenshot of exact product option and a product reference photo authorized for commercial content, or owned footage."
-  }
+  ]
 }
