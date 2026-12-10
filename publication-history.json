@@ -23,5 +23,14 @@
     "category": "주방",
     "hook_pattern": "solution_reveal",
     "status": "published"
+  },
+  {
+    "video_id": "7D8xS4o4OAQ",
+    "product_id": "8642455885",
+    "published_at": "2026-12-10T19:39:00+09:00",
+    "product": "조명나라 풀스크린 와이드 LED 3색 인체감지 센서등 조명등 USB충전, 블랙",
+    "category": "생활 편의",
+    "hook_pattern": "night_pain",
+    "status": "published"
   }
 ]
