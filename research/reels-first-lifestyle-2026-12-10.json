@@ -40,8 +40,8 @@
       "product_id": null,
       "product": "듀얼 날개형 2중 구조 문풍지 (정확한 판매 상품명·옵션 미확인)",
       "product_url": null,
-      "affiliate_url": "https://link.coupang.com/a/jlXA8MauhE",
-      "affiliate_verified": false,
+      "affiliate_url": "https://link.coupang.com/a/jlQgjvTnwW",
+      "affiliate_verified": true,
       "product_verified": false,
       "rights_verified": true,
       "approved_for_generation": false,
@@ -98,18 +98,26 @@
         "eligible_for_publication": false,
         "reason": "Full roll is lifted against the frame; the liner removal and attachment of a short strip are not demonstrated."
       },
-      "next_render_direction": "Single fixed camera close-up of a short precut gray dual-wing strip held parallel to the white jamb, with the white release liner already lifted. Peel the liner, press the same strip into place, hold on the result."
+      "next_render_direction": "Single fixed camera close-up of a short precut gray dual-wing strip held parallel to the white jamb, with the white release liner already lifted. Peel the liner, press the same strip into place, hold on the result.",
+      "affiliate_destination": {
+        "product_id": "9778183722",
+        "item_id": "29272825982",
+        "lptag": "AF7594123",
+        "listing_name": "루미하우 틈새 문풍지 창문 틈새막이, 화이트, 1개",
+        "checked_at": "2026-12-10T11:35:00+09:00",
+        "method": "short link landing page carries the deeplink destination in its mlp-api trafficSplit URL"
+      }
     }
   ],
   "blockers": [
-    "Exact destination product ID, selected option and affiliate attribution",
+    "Selected option/color of 9778183722 and visual match with the planned dual-wing strip (destination product ID and affiliate attribution verified 2026-12-10)",
     "Next KST day with verified cross-runner attempt capacity and current free quota, subject to applicable model/host terms",
     "New render passing product, motion and audio QA; exact draft approval"
   ],
   "paid_credits_used": 0,
   "verification": {
     "date": "2026-12-10",
-    "affiliate_redirect": "The supplied short link returned an access-denied page during Work verification; destination SKU is unconfirmed.",
+    "affiliate_redirect": "2026-12-10: replaced the other-partner link (jlXA8MauhE, lptag CFM27587813) with the own-tag link jlQgjvTnwW (lptag AF7594123); both resolve to productId 9778183722, itemId 29272825982. Listing title for that product ID: 루미하우 틈새 문풍지 창문 틈새막이, 화이트, 1개.",
     "visual_reference": "User supplied gray and cream dual-wing weatherstrip references and confirmed commercial media rights; no independent performance verification.",
     "generation_model": "LTX-2.3 ZeroGPU successfully returned a native preview in run 48423861623. Current account quota not rechecked.",
     "generation_attempted": true,
@@ -129,9 +137,9 @@
     {
       "id": "reels-001-door-seal",
       "category": "everyday_life",
-      "product_id": "8461715969",
+      "product_id": "9778183722",
       "product": "생활톡 35mm 실리콘 문틀 현관문 바람막이 테이프 5m",
-      "product_url": "https://www.coupang.com/vp/products/8461715969",
+      "product_url": "https://www.coupang.com/vp/products/9778183722",
       "affiliate_url": "https://link.coupang.com/a/jlQgjvTnwW",
       "affiliate_verified": false,
       "product_verified": false,
@@ -169,7 +177,33 @@
       "publish_mode": "regular",
       "rendered": false,
       "published": false,
-      "status": "superseded_for_this_reel"
+      "status": "superseded_for_this_reel",
+      "product_id_correction": "8461715969 -> 9778183722 (8461715969 is not the link's destination)",
+      "affiliate_destination": {
+        "product_id": "9778183722",
+        "item_id": "29272825982",
+        "lptag": "AF7594123",
+        "listing_name": "루미하우 틈새 문풍지 창문 틈새막이, 화이트, 1개",
+        "checked_at": "2026-12-10T11:35:00+09:00"
+      }
+    }
+  ],
+  "link_corrections": [
+    {
+      "date": "2026-12-10",
+      "field": "candidates[0].affiliate_url",
+      "from": "https://link.coupang.com/a/jlXA8MauhE",
+      "to": "https://link.coupang.com/a/jlQgjvTnwW",
+      "reason": "the old short link resolves with another partner's tag (lptag=CFM27587813); the replacement resolves to the same product with own tag lptag=AF7594123",
+      "evidence": "https://link.coupang.com/a/jlXA8MauhE -> productId 9778183722, itemId 29272825982, lptag CFM27587813; https://link.coupang.com/a/jlQgjvTnwW -> productId 9778183722, itemId 29272825982, lptag AF7594123"
+    },
+    {
+      "date": "2026-12-10",
+      "field": "superseded_candidates[0].product_id",
+      "from": "8461715969",
+      "to": "9778183722",
+      "reason": "8461715969 was not the destination of the recorded link; the issued link redirects to 9778183722",
+      "evidence": "https://link.coupang.com/a/jlQgjvTnwW -> productId 9778183722, itemId 29272825982, lptag AF7594123; coupon 9778183722 is 루미하우 틈새 문풍지 창문 틈새막이 (Coupang product page title)"
     }
   ]
 }

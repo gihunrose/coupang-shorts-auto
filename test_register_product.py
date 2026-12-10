@@ -17,7 +17,7 @@ class ReceiptTest(unittest.TestCase):
     def test_photo(self):
         with self.assertRaises(ValueError):prepare(dict(self.r,image_url="images/test.jpg",image_rights_verified=True),[],[],self.root)
     def test_daily(self):
-        h=[dict(video_id="1234567890a",product_id="11111",product="A",category="정리",status="published",published_at="2026-12-10T04:01:00+09:00"),dict(video_id="1234567890b",product_id="22222",product="B",category="계절",status="published",published_at="2026-12-10T04:02:00+09:00")]
+        h=[dict(video_id=f"1234567890{c}",product_id=str(11111+i),product=f"P{i}",category="정리",status="published",published_at=f"2026-12-10T04:0{i}:00+09:00") for i,c in enumerate("abcd",start=1)]
         with self.assertRaisesRegex(ValueError,"Daily publication limit"):prepare(self.r,[],h,self.root)
     def test_conflict(self):
         c,h,_=prepare(self.r,[],[],self.root)

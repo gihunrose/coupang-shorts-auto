@@ -13,7 +13,7 @@ class PipelineTest(unittest.TestCase):
     def test_today_limit(self):
         from publication_guard import SEOUL
         now=dt.datetime(2026,12,10,6,tzinfo=SEOUL)
-        h=[dict(published_at="2026-12-10T04:00:00+09:00",product="old",category="old",status="published"),dict(published_at="2026-12-10T04:30:00+09:00",product="old2",category="other",status="published")]
+        h=[dict(published_at=f"2026-12-10T0{i}:00:00+09:00",product=f"old{i}",category="old" if i==4 else "other",status="published") for i in (1,2,3,4)]
         with tempfile.TemporaryDirectory() as d:
             r=plan([dict(id="x",product="new",product_id="12345",category="home")],h,Path(d),now)[0]
             self.assertIn("Daily publication limit reached",r["publication_blockers"])
