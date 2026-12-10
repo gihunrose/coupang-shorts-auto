@@ -5,8 +5,11 @@ import unicodedata
 from pathlib import Path
 from zoneinfo import ZoneInfo
 SEOUL=ZoneInfo("Asia/Seoul")
-# User instruction 2026-12-10: register the morning short and still run the 19:30 slot (4 uploads that day).
-DAILY_LIMIT=4
+DEFAULT_DAILY_LIMIT=2
+# User instruction 2026-12-10: register the 08:41 short and still run the 19:30 slot (4 uploads that day).
+DAILY_LIMIT_OVERRIDES={dt.date(2026,12,10):4}
+def daily_limit(day):
+    return DAILY_LIMIT_OVERRIDES.get(day,DEFAULT_DAILY_LIMIT)
 def norm(s):
     return "".join(c for c in unicodedata.normalize("NFKC",str(s)).casefold() if c.isalnum())
 def blockers(candidate, history, now=None):
@@ -22,7 +25,7 @@ def blockers(candidate, history, now=None):
             valid.append((t,row))
     valid.sort(key=lambda p:p[0],reverse=True)
     reasons=[]
-    if sum(t.date()==now.date() for t,r in valid)>=DAILY_LIMIT:
+    if sum(t.date()==now.date() for t,r in valid)>=daily_limit(now.date()):
         reasons.append("Daily publication limit reached")
     for t,r in valid:
         if now-t<dt.timedelta(days=30) and ((r.get("product_id") and str(r["product_id"])==str(candidate["product_id"])) or norm(r.get("product",""))==norm(candidate["product"])):

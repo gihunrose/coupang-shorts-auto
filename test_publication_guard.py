@@ -12,6 +12,10 @@ class PublicationTest(unittest.TestCase):
     def test_three_per_day_allowed(self):
         three=[dict(self.h,product_id=p,published_at=f"2026-12-10T0{i}:00:00+09:00") for i,p in enumerate("123")]
         self.assertEqual(blockers(self.c,three,self.now),[])
+    def test_default_limit_other_day(self):
+        two=[dict(self.h,product_id=p,published_at=f"2026-12-11T0{i}:00:00+09:00") for i,p in enumerate("12")]
+        other=dt.datetime(2026,12,11,20,tzinfo=SEOUL)
+        self.assertIn("Daily publication limit reached",blockers(self.c,two,other))
     def test_duplicate(self):
         self.assertIn("Same product within 30 days",blockers(self.c,[dict(self.h,product_id="100")],self.now))
     def test_category(self):
