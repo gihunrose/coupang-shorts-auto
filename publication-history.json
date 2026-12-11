@@ -32,5 +32,14 @@
     "category": "생활 편의",
     "hook_pattern": "night_pain",
     "status": "published"
+  },
+  {
+    "video_id": "OHNSNFcviPs",
+    "product_id": "8663750460",
+    "published_at": "2026-12-11T09:01:00+09:00",
+    "product": "시노글라스 키텐실 실리콘 오일병 S CAP 크림화이트, 170ml, 5개",
+    "category": "주방",
+    "hook_pattern": "drip_mess_pain",
+    "status": "published"
   }
 ]
