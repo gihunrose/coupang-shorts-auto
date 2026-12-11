@@ -41,5 +41,14 @@
     "category": "주방",
     "hook_pattern": "drip_mess_pain",
     "status": "published"
+  },
+  {
+    "video_id": "IVsBOJEEmkw",
+    "product_id": "9724978334",
+    "published_at": "2026-12-11T19:34:00+09:00",
+    "product": "미리 미끄럼방지 욕실매트 90 x 100 x 1 cm, 베이지, 1개",
+    "category": "욕실/안전",
+    "hook_pattern": "slip_fear",
+    "status": "published"
   }
 ]
