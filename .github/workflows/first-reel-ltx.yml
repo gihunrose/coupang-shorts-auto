@@ -1,9 +1,28 @@
 name: First Reel LTX native video
 on:
-  push:
-    branches: [main]
+  pull_request:
     paths:
       - '.github/workflows/first-reel-ltx.yml'
+  workflow_dispatch:
+    inputs:
+      frame_b64:
+        description: "Verified V2 portrait JPEG (base64, no data URI)"
+        required: true
+        type: string
+      frame_sha256:
+        description: "SHA-256 of approved JPEG bytes"
+        required: true
+        type: string
+      shared_slot_confirmed:
+        description: "Both operators confirmed this Reel's reserved remaining slot and current free-only billing"
+        required: true
+        default: false
+        type: boolean
+      product_option_verified:
+        description: "Exact gray SKU, own affiliate link, image rights and model commercial use verified"
+        required: true
+        default: false
+        type: boolean
 permissions:
   contents: read
   actions: read
@@ -11,8 +30,55 @@ concurrency:
   group: free-video-smoke-test
   cancel-in-progress: false
 jobs:
+  offline_validation:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU validation dependencies
+        run: |
+          python -m pip install 'PyYAML>=6,<7'
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+      - name: Validate scripts and silent review without network generation
+        run: |
+          python - <<'PY'
+          import json, re, subprocess, tempfile
+          from pathlib import Path
+          import yaml
+          w=yaml.load(Path(".github/workflows/first-reel-ltx.yml").read_text(), Loader=yaml.BaseLoader)
+          assert set(w["on"])=={"pull_request","workflow_dispatch"}
+          job=w["jobs"]["generate"]
+          assert "github.event_name == 'workflow_dispatch'" in job["if"]
+          assert "inputs.shared_slot_confirmed" in job["if"] and "inputs.product_option_verified" in job["if"]
+          steps={i.get("name"):i for i in job["steps"] if i.get("name")}
+          count=0
+          for step in steps.values():
+              for source in re.findall(r"python - <<'PY'\n(.*?)\nPY",step.get("run",""),re.S):
+                  compile(source,"<workflow-script>","exec")
+                  count+=1
+          assert count==3, count
+          policy=json.loads(Path("reels-policy.json").read_text())
+          assert policy["live_generation_enabled"] is False and policy["auto_publish"] is False
+          with tempfile.TemporaryDirectory() as d:
+              p=Path(d)
+              (p/"media").mkdir()
+              (p/"out").mkdir()
+              subprocess.run(["ffmpeg","-v","error","-f","lavfi","-i","color=c=gray:s=432x768:r=24","-t","7","-an","-c:v","libx264",str(p/"out/reel-native.mp4")],check=True)
+              subprocess.run(["bash","-e","-c",steps["Add visible review and ad disclosures"]["run"]],cwd=p,check=True)
+              meta=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(p/"out/reel-review.mp4")],text=True))
+              v=next(i for i in meta["streams"] if i["codec_type"]=="video")
+              assert (v["width"],v["height"])==(1080,1920)
+              assert v["codec_name"]=="h264" and abs(float(meta["format"]["duration"])-7)<0.15
+              assert all(i["codec_type"]!="audio" for i in meta["streams"])
+          print("PASS: workflow scripts, policy gates and synthetic silent review. GPU calls: 0")
+          PY
   generate:
-    if: github.run_attempt == 1 && contains(github.event.head_commit.message, 'First Reel single authorized render')
+    if: github.event_name == 'workflow_dispatch' && github.run_attempt == 1 && inputs.shared_slot_confirmed && inputs.product_option_verified
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -24,6 +90,29 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg fonts-noto-cjk
           python -m pip install -r requirements-free.txt
+      - name: Verify Reel policy and input frame without GPU
+        env:
+          FRAME_B64: ${{ inputs.frame_b64 }}
+          FRAME_SHA: ${{ inputs.frame_sha256 }}
+        run: |
+          mkdir -p media out
+          python - <<'PY'
+          import base64, hashlib, json, os, re
+          from pathlib import Path
+          policy=json.loads(Path("reels-policy.json").read_text())
+          if policy.get("live_generation_enabled") is not True:
+              raise SystemExit("Live generation disabled by policy")
+          if policy.get("global_free_generation_attempt_limit") != 2 or policy.get("auto_publish") is not False:
+              raise SystemExit("Unexpected production policy")
+          raw=base64.b64decode(os.environ["FRAME_B64"],validate=True)
+          expected=os.environ["FRAME_SHA"]
+          if not re.fullmatch(r"[a-f0-9]{64}",expected) or hashlib.sha256(raw).hexdigest()!=expected:
+              raise SystemExit("Frame checksum mismatch")
+          if not raw.startswith(bytes.fromhex("ffd8ff")):
+              raise SystemExit("Expected JPEG")
+          Path("media/frame-small.jpg").write_bytes(raw)
+          PY
+          ffmpeg -v error -i media/frame-small.jpg -vf "scale=432:768:force_original_aspect_ratio=decrease,pad=512:768:(ow-iw)/2:(oh-ih)/2:color=0xeeeeee,setsar=1" -frames:v 1 media/start.jpg
       - name: Verify GitHub daily generation attempt budget
         env:
           GH_TOKEN: ${{ github.token }}
@@ -57,13 +146,12 @@ jobs:
                       if s["name"] == render_step and s.get("started_at") and s.get("conclusion") != "skipped":
                           count+=1
           print("Earlier GitHub generation attempts today:",count)
-          if count>=2: raise SystemExit("Daily limit reached")
+          if count>=1: raise SystemExit("Conservative GitHub render budget reached; shared external slot must also be confirmed")
           PY
       - name: Render one native AI video
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_HUB_DISABLE_TELEMETRY: '1'
-          FIRST_FRAME_B64: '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'
         run: |
           mkdir -p out media
           python - <<'PY'
@@ -71,22 +159,23 @@ jobs:
           from pathlib import Path
           from huggingface_hub import HfApi
           from free_video import hf
-          from ugc_batch import media_check
           api=HfApi(token=os.environ["HF_TOKEN"])
           who=api.whoami()
           q=api.get_zero_gpu_quota()
           print("FREE QUOTA BEFORE:",q.remaining,"base:",q.base,"overquota:",q.overquota_used,flush=True)
           if q.base>300 or q.remaining<150 or q.overquota_used not in (0,None) or who.get("isPro") is True:
               raise SystemExit("Free-only safety check failed")
-          Path("media/frame-small.jpg").write_bytes(base64.b64decode(os.environ["FIRST_FRAME_B64"],validate=True))
-          subprocess.run(["ffmpeg","-v","error","-i","media/frame-small.jpg","-vf","scale=432:768:force_original_aspect_ratio=decrease,pad=512:768:(ow-iw)/2:(oh-ih)/2:color=0xeeeeee,setsar=1","-frames:v","1","media/start.jpg"],check=True)
-          prompt=("A single continuous seven-second photorealistic vertical smartphone lifestyle video. "
-                  "Animate the synthetic reference frame naturally. The Korean woman in a cream knit sweater next to a white window picks up a short precut piece of the opaque gray dual-wing weatherstrip from the coil, lifts its white adhesive release liner and smoothly presses the strip onto the clean window frame. "
-                  "Keep the gray textured surface, white cellular foam core, raised center and lateral wings consistent. One coherent real-time action, no jump cuts, no still-image slideshow, physically plausible fingers, no extra hands, no changed product, no text, no logos. "
-                  "Soft winter daylight and quiet room sound. In natural Korean she says briefly: '창문 틈에 맞춰 붙이는 문풍지. 상품은 프로필에.' No personal testimonial or performance claim.")
+          prompt=("Single continuous 7-second vertical photorealistic smartphone video. Locked camera. "
+                  "One hand holds the same short precut gray weatherstrip steady while the other hand slowly peels its white adhesive release liner. "
+                  "Preserve product shape, texture, scale, and hand anatomy throughout. No roll, no new objects, no morphing, no camera cuts, no generated text, no speech.")
           hf(7,prompt,Path("out/reel-native.mp4"),reference=Path("media/start.jpg"))
           print("NATIVE GENERATION RETURNED",flush=True)
-          print(json.dumps(media_check(Path("out/reel-native.mp4"),7)),flush=True)
+          meta=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json","out/reel-native.mp4"],text=True))
+          duration=float(meta["format"]["duration"])
+          v=next((i for i in meta["streams"] if i["codec_type"]=="video"),None)
+          if not v or abs(duration-7)>0.15 or v["width"]*16!=v["height"]*9:
+              raise SystemExit("Native media duration/aspect check failed")
+          print(json.dumps({"duration":duration,"width":v["width"],"height":v["height"]}),flush=True)
           after=api.get_zero_gpu_quota()
           print("FREE QUOTA AFTER:",after.remaining,"overquota:",after.overquota_used,flush=True)
           if after.overquota_used not in (0,None): raise SystemExit("Unexpected overquota; stop")
@@ -96,13 +185,14 @@ jobs:
           printf '%s\n' '광고 · AI 생성 영상' > media/label.txt
           printf '%s\n' '창문 틈이 신경 쓰인다면?' > media/hook.txt
           printf '%s\n' '상품 정보는 프로필에' > media/cta.txt
-          ffmpeg -v error -i out/reel-native.mp4 -map 0:v:0 -map 0:a:0 -vf "scale=1080:1920,setsar=1,fps=30,drawtext=font='Noto Sans CJK KR':textfile=media/label.txt:fontsize=39:fontcolor=white:box=1:boxcolor=black@0.85:boxborderw=12:x=(w-tw)/2:y=180,drawtext=font='Noto Sans CJK KR':textfile=media/hook.txt:fontsize=60:fontcolor=white:box=1:boxcolor=black@0.8:boxborderw=16:x=(w-tw)/2:y=1280:enable='lt(t,2)',drawtext=font='Noto Sans CJK KR':textfile=media/cta.txt:fontsize=60:fontcolor=white:box=1:boxcolor=black@0.8:boxborderw=16:x=(w-tw)/2:y=1280:enable='gte(t,5)'" -t 7 -c:v libx264 -crf 19 -pix_fmt yuv420p -c:a aac -movflags +faststart out/reel-review.mp4
+          ffmpeg -v error -i out/reel-native.mp4 -map 0:v:0 -an -vf "scale=1080:1920,setsar=1,fps=30,drawtext=font='Noto Sans CJK KR':textfile=media/label.txt:fontsize=39:fontcolor=white:box=1:boxcolor=black@0.85:boxborderw=12:x=(w-tw)/2:y=180,drawtext=font='Noto Sans CJK KR':textfile=media/hook.txt:fontsize=60:fontcolor=white:box=1:boxcolor=black@0.8:boxborderw=16:x=(w-tw)/2:y=1280:enable='lt(t,2)',drawtext=font='Noto Sans CJK KR':textfile=media/cta.txt:fontsize=60:fontcolor=white:box=1:boxcolor=black@0.8:boxborderw=16:x=(w-tw)/2:y=1280:enable='gte(t,5)'" -t 7 -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags +faststart out/reel-review.mp4
           ffprobe -v error -show_entries format=duration:stream=codec_type,width,height,codec_name -of json out/reel-review.mp4
           sha256sum out/*.mp4 > out/sha256.txt
-          printf '%s\n' 'Synthetic concept. Exact SKU, product fidelity, audio and publication approval pending. No publication or shop registration.' > out/REVIEW.txt
+          printf '%s\n' 'Synthetic concept. Product fidelity and separate publication approval pending. No publication or shop registration.' > out/REVIEW.txt
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: first-reel-native-review
           path: out/
-          retention-days: 1
-          if-no-files-found: error
+          retention-days: 7
+          if-no-files-found: ignore
