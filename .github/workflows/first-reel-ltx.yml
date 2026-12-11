@@ -109,7 +109,6 @@ jobs:
           from pathlib import Path
           from huggingface_hub import HfApi
           from free_video import hf
-          from ugc_batch import media_check
           api=HfApi(token=os.environ["HF_TOKEN"])
           who=api.whoami()
           q=api.get_zero_gpu_quota()
@@ -121,7 +120,12 @@ jobs:
                   "Preserve product shape, texture, scale, and hand anatomy throughout. No roll, no new objects, no morphing, no camera cuts, no generated text, no speech.")
           hf(7,prompt,Path("out/reel-native.mp4"),reference=Path("media/start.jpg"))
           print("NATIVE GENERATION RETURNED",flush=True)
-          print(json.dumps(media_check(Path("out/reel-native.mp4"),7)),flush=True)
+          meta=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json","out/reel-native.mp4"],text=True))
+          duration=float(meta["format"]["duration"])
+          v=next((i for i in meta["streams"] if i["codec_type"]=="video"),None)
+          if not v or abs(duration-7)>0.15 or v["width"]*16!=v["height"]*9:
+              raise SystemExit("Native media duration/aspect check failed")
+          print(json.dumps({"duration":duration,"width":v["width"],"height":v["height"]}),flush=True)
           after=api.get_zero_gpu_quota()
           print("FREE QUOTA AFTER:",after.remaining,"overquota:",after.overquota_used,flush=True)
           if after.overquota_used not in (0,None): raise SystemExit("Unexpected overquota; stop")
@@ -136,8 +140,9 @@ jobs:
           sha256sum out/*.mp4 > out/sha256.txt
           printf '%s\n' 'Synthetic concept. Product fidelity and separate publication approval pending. No publication or shop registration.' > out/REVIEW.txt
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: first-reel-native-review
           path: out/
           retention-days: 7
-          if-no-files-found: error
+          if-no-files-found: ignore
