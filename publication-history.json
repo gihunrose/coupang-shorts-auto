@@ -50,5 +50,14 @@
     "category": "욕실/안전",
     "hook_pattern": "slip_fear",
     "status": "published"
+  },
+  {
+    "video_id": "UCJZ3jFMcTg",
+    "product_id": "6959723104",
+    "published_at": "2026-12-12T09:04:00+09:00",
+    "product": "코멧 슬라이딩 리빙박스 대형, 화이트, 4개",
+    "category": "정리·수납",
+    "hook_pattern": "pile_collapse",
+    "status": "published"
   }
 ]
