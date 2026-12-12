@@ -17,8 +17,8 @@ body:not(.reels) main{max-width:1080px}
 .grid .meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-height:16px}
 .grid .category{font-size:11px;font-weight:700;color:#41674e;letter-spacing:-.01em}
 .grid .ad{font-size:10px;font-weight:700;color:#6d5844;background:#f1e8dc;border-radius:5px;padding:0 5px;line-height:1.6}
-.grid h3{margin:0;font-size:15px;font-weight:750;line-height:1.35;letter-spacing:-.03em;color:#202b24;
-  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.grid h3{margin:0;font-size:15px;font-weight:750;line-height:1.35;letter-spacing:-.03em;color:#202b24}
+.grid h3 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;color:inherit;text-decoration:none;word-break:keep-all;overflow-wrap:anywhere}
 .grid .price{margin:0;font-size:14px;font-weight:800;color:#1d3327;letter-spacing:-.03em}
 .grid .cta{margin-top:auto;padding:9px 6px;min-height:40px;font-size:14px;font-weight:750;border-radius:9px;letter-spacing:-.02em}
 .grid .watch{margin-top:5px;font-size:12px;line-height:1.4}
@@ -43,3 +43,10 @@ body:not(.reels) main{max-width:1080px}
   .grid h3{font-size:14px}
   .grid .cta{font-size:13px;padding:8px 4px}
 }
+
+/* Photo and product name link to the same Coupang URL as the CTA button; no layout shift. */
+.grid a.thumb{text-decoration:none}
+.grid a.thumb img{transition:opacity .18s ease}
+.grid a.thumb:hover img{opacity:.9}
+.grid a.thumb:focus-visible{outline-offset:-3px}
+.grid h3 a:hover,.grid h3 a:focus-visible{text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
