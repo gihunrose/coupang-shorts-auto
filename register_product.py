@@ -10,6 +10,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from publication_guard import blockers, SEOUL
 
+# Fields that identify a recorded publication; display-only fields (e.g. short_title) are not compared.
+CORE=("product_id","video_id","published_at","title","product","category","description","hook_pattern","affiliate_url","image_type","image_rights_verified","image_url","status")
 DISCLOSURE="이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 def checked(receipt,root):
     for k in ("public_video_verified","affiliate_verified","product_verified","disclosure_verified","ai_label_verified","profile_cta_verified"):
@@ -28,6 +30,9 @@ def checked(receipt,root):
     t=dt.datetime.fromisoformat(receipt["published_at"])
     if t.tzinfo is None or t>dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=2):
         raise ValueError("Expected confirmed publication timestamp")
+    short_title=receipt.get("short_title")
+    if short_title is not None and (not isinstance(short_title,str) or not 0<len(short_title.strip())<=40 or "\n" in short_title):
+        raise ValueError("Invalid short_title")
     image=receipt.get("image_url")
     if image:
         if receipt.get("image_rights_verified") is not True or not re.fullmatch(r"images/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)",image):
@@ -35,13 +40,17 @@ def checked(receipt,root):
         p=(root/"shop"/image).resolve()
         if not p.is_relative_to((root/"shop/images").resolve()) or not p.is_file():
             raise ValueError("Missing authorized photo")
-    return dict(product_id=pid,video_id=vid,published_at=t.astimezone(SEOUL).isoformat(),title=receipt["title"],product=receipt["product"],category=receipt["category"],description=receipt["description"],hook_pattern=receipt["hook_pattern"],affiliate_url=receipt["affiliate_url"],image_type="authorized_product_photo" if image else "video_preview",image_rights_verified=bool(image),image_url=image or "https://i.ytimg.com/vi/"+vid+"/hqdefault.jpg",status="published")
+    row=dict(product_id=pid,video_id=vid,published_at=t.astimezone(SEOUL).isoformat(),title=receipt["title"],product=receipt["product"],category=receipt["category"],description=receipt["description"],hook_pattern=receipt["hook_pattern"],affiliate_url=receipt["affiliate_url"],image_type="authorized_product_photo" if image else "video_preview",image_rights_verified=bool(image),image_url=image or "https://i.ytimg.com/vi/"+vid+"/hqdefault.jpg",status="published")
+    # Optional display-only short title for the 2-3 column grid card; the frontend derives one when absent.
+    if isinstance(short_title,str) and short_title.strip():
+        row["short_title"]=short_title.strip()
+    return row
 def prepare(receipt,catalog,history,root):
     row=checked(receipt,root)
     existing=[x for x in catalog if x["video_id"]==row["video_id"]]
     h=[x for x in history if x["video_id"]==row["video_id"]]
     if existing or h:
-        if len(existing)==len(h)==1 and existing[0]==row and all(h[0].get(k)==row[k] for k in ("video_id","product_id","published_at","product","category","hook_pattern","status")):
+        if len(existing)==len(h)==1 and all(existing[0].get(k)==row.get(k) for k in CORE) and all(h[0].get(k)==row[k] for k in ("video_id","product_id","published_at","product","category","hook_pattern","status")):
             return catalog,history,False
         raise ValueError("Existing video conflicts or incomplete history; reconcile manually")
     stamp=dt.datetime.fromisoformat(row["published_at"])

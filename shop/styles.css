@@ -4,3 +4,42 @@ main{padding-top:14px}header{padding-bottom:12px}h1{margin-top:17px;font-size:cl
 
 /* Compact disclosure: visible before product listings; full wording at footer. */
 .affiliate-notice{font-size:14px;line-height:1.5;font-weight:650;color:#39483e;margin:0 0 14px;padding:0 0 9px;border-bottom:1px solid #d9ded7}.affiliate-footer{font-size:12px;line-height:1.6;color:#455249;margin:10px 0 0;padding-top:10px;border-top:1px solid #d9ded7}.reels .affiliate-notice{color:#604d45;border-color:#e6dcd4}.reels .affiliate-footer{color:#604d45;border-color:#e6dcd4}
+
+/* Product grid: 2 columns on phones, 3 on tablet/desktop. Cards stay short so 4-6 fit per screen. */
+body:not(.reels) main{max-width:1080px}
+#items.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+#items.grid>p{grid-column:1/-1}
+.grid .card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #e0e4de;border-radius:14px;overflow:hidden}
+.grid .thumb{position:relative;aspect-ratio:1/1;background:#eef2ec;display:grid;place-items:center;overflow:hidden;color:#496453;font-size:12px}
+.grid .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.grid .thumb .badge{position:absolute;left:6px;bottom:6px;max-width:calc(100% - 12px);padding:2px 6px;border-radius:6px;background:rgba(24,42,32,.74);color:#fff;font-size:10px;font-weight:650;line-height:1.5;letter-spacing:-.01em}
+.grid .cardbody{display:flex;flex-direction:column;flex:1;gap:5px;padding:9px 10px 10px;min-width:0}
+.grid .meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-height:16px}
+.grid .category{font-size:11px;font-weight:700;color:#41674e;letter-spacing:-.01em}
+.grid .ad{font-size:10px;font-weight:700;color:#6d5844;background:#f1e8dc;border-radius:5px;padding:0 5px;line-height:1.6}
+.grid h3{margin:0;font-size:15px;font-weight:750;line-height:1.35;letter-spacing:-.03em;color:#202b24;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.grid .price{margin:0;font-size:14px;font-weight:800;color:#1d3327;letter-spacing:-.03em}
+.grid .cta{margin-top:auto;padding:9px 6px;min-height:40px;font-size:14px;font-weight:750;border-radius:9px;letter-spacing:-.02em}
+.grid .watch{margin-top:5px;font-size:12px;line-height:1.4}
+@media(min-width:768px){
+  body:not(.reels) main{padding-top:6px}
+  body:not(.reels) header{padding-bottom:8px}
+  body:not(.reels) h1{margin-top:10px;font-size:clamp(28px,2.8vw,32px)}
+  body:not(.reels) p.lead{margin-top:4px;font-size:15px}
+  body:not(.reels) .affiliate-notice{margin-bottom:10px;padding-bottom:7px}
+  body:not(.reels) #latest{margin-bottom:6px;font-size:22px}
+  body:not(.reels) input{padding:10px 12px;margin-bottom:12px}
+  #items.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .grid .thumb{aspect-ratio:4/3}
+  .grid .cardbody{padding:11px 13px 13px;gap:6px}
+  .grid h3{font-size:16px}
+  .grid .cta{min-height:44px;font-size:15px}
+  .grid .watch{font-size:13px}
+}
+@media(max-width:359px){
+  #items.grid{gap:9px}
+  .grid .cardbody{padding:8px}
+  .grid h3{font-size:14px}
+  .grid .cta{font-size:13px;padding:8px 4px}
+}

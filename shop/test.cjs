@@ -1,4 +1,4 @@
-const assert=require("node:assert/strict");const {latest,affiliate,safeImage}=require("./app.js");
+const assert=require("node:assert/strict");const {latest,affiliate,safeImage,shortTitle,priceText}=require("./app.js");
 const rows=require("./products.json");
 assert(Array.isArray(rows));assert(rows.length>=2);assert(latest(rows).length<=10);
 const sorted=latest(rows);for(let i=1;i<sorted.length;i++)assert(Date.parse(sorted[i-1].published_at)>=Date.parse(sorted[i].published_at));
@@ -8,4 +8,14 @@ assert.equal(latest([sample,{...sample,status:"draft",product:"other"}]).length,
 assert.equal(affiliate("https://link.coupang.com.evil.example/a/x"),false);assert.equal(affiliate("https://link.coupang.com/a/jlKw8wEKqG"),true);
 assert.equal(safeImage({...sample,image_url:"https://evil.example/image.jpg"}),null);assert.equal(safeImage(sample),sample.image_url);
 assert.equal(safeImage({...sample,image_type:"authorized_product_photo",image_rights_verified:true,image_url:"images/../secret.jpg"}),null);
+assert.equal(shortTitle({title:"[광고] 손 시릴 때 쥐면 따뜻해지는 손난로 1만4천원"}),"손 시릴 때 쥐면 따뜻해지는 손난로…");
+assert.equal(shortTitle({title:"[광고] 긴 제목",short_title:"충전식 손난로"}),"충전식 손난로");
+assert.equal(shortTitle({title:"LED 돋보기 손톱깎이"}),"LED 돋보기 손톱깎이");
+assert.equal(shortTitle({title:"[ 협찬 ] 무선 청소기"}),"무선 청소기");
+assert.equal(shortTitle({title:"가".repeat(30)}).length,23);
+assert.equal(priceText({price:14000}),"14,000원");
+assert.equal(priceText({price:"12,830원"}),"12,830원");
+assert.equal(priceText({}),null);
+assert.equal(priceText({price:0}),null);
+assert.equal(priceText({price:"문의"}),null);
 console.log("Shop catalog checks passed");

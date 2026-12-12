@@ -19,6 +19,14 @@ class ReceiptTest(unittest.TestCase):
     def test_daily(self):
         h=[dict(video_id=f"1234567890{c}",product_id=str(11111+i),product=f"P{i}",category="정리",status="published",published_at=f"2026-12-10T04:0{i}:00+09:00") for i,c in enumerate("abcd",start=1)]
         with self.assertRaisesRegex(ValueError,"Daily publication limit"):prepare(self.r,[],h,self.root)
+    def test_short_title(self):
+        r=dict(self.r,short_title="충전식 손난로");c,h,ch=prepare(r,[],[],self.root);self.assertTrue(ch);self.assertEqual(c[0]["short_title"],"충전식 손난로")
+        self.assertFalse(prepare(r,c,h,self.root)[2])
+        # A catalog row carrying only a display short_title is still the same publication.
+        c2=[dict(c[0])];c2[0].pop("short_title")
+        self.assertFalse(prepare(self.r,c2,h,self.root)[2])
+        with self.assertRaises(ValueError):prepare(dict(self.r,short_title="가"*41),[],[],self.root)
+        with self.assertRaises(ValueError):prepare(dict(self.r,short_title="   "),[],[],self.root)
     def test_conflict(self):
         c,h,_=prepare(self.r,[],[],self.root)
         with self.assertRaises(ValueError):prepare(dict(self.r,title="다른 제목"),c,h,self.root)
