@@ -59,5 +59,14 @@
     "category": "정리·수납",
     "hook_pattern": "pile_collapse",
     "status": "published"
+  },
+  {
+    "video_id": "loQ8trGuOKI",
+    "product_id": "6130716221",
+    "published_at": "2026-12-12T19:40:00+09:00",
+    "product": "티엘팩토리 충전식 손난로 RY-HW5000 플랫블랙",
+    "category": "생활 편의",
+    "hook_pattern": "question",
+    "status": "published"
   }
 ]
