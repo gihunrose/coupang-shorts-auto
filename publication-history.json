@@ -68,5 +68,14 @@
     "category": "생활 편의",
     "hook_pattern": "question",
     "status": "published"
+  },
+  {
+    "video_id": "TcNm5lwquQU",
+    "product_id": "6905482992",
+    "published_at": "2026-12-13T08:37:00+09:00",
+    "product": "이지앤프리 다이얼 투핸들 김치통, 8L, 2개",
+    "category": "주방",
+    "hook_pattern": "empathy",
+    "status": "published"
   }
 ]
