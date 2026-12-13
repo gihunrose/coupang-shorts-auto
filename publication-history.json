@@ -77,5 +77,14 @@
     "category": "주방",
     "hook_pattern": "empathy",
     "status": "published"
+  },
+  {
+    "video_id": "RQa-DE0J5gg",
+    "product_id": "9301748480",
+    "published_at": "2026-12-13T19:34:00+09:00",
+    "product": "닥터피엘 필터 샤워기 세트, 1개, 혼합색상",
+    "category": "욕실/안전",
+    "hook_pattern": "risk_regret",
+    "status": "published"
   }
 ]

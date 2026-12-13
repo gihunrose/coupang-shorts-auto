@@ -40,7 +40,12 @@ def checked(receipt,root):
         p=(root/"shop"/image).resolve()
         if not p.is_relative_to((root/"shop/images").resolve()) or not p.is_file():
             raise ValueError("Missing authorized photo")
+    price=receipt.get("price")
+    if price is not None and (not isinstance(price,int) or isinstance(price,bool) or not 0<price<=10000000):
+        raise ValueError("Invalid price")
     row=dict(product_id=pid,video_id=vid,published_at=t.astimezone(SEOUL).isoformat(),title=receipt["title"],product=receipt["product"],category=receipt["category"],description=receipt["description"],hook_pattern=receipt["hook_pattern"],affiliate_url=receipt["affiliate_url"],image_type="authorized_product_photo" if image else "video_preview",image_rights_verified=bool(image),image_url=image or "https://i.ytimg.com/vi/"+vid+"/hqdefault.jpg",status="published")
+    if price is not None:
+        row["price"]=price
     # Optional display-only short title for the 2-3 column grid card; the frontend derives one when absent.
     if isinstance(short_title,str) and short_title.strip():
         row["short_title"]=short_title.strip()
