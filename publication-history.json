@@ -86,5 +86,14 @@
     "category": "욕실/안전",
     "hook_pattern": "risk_regret",
     "status": "published"
+  },
+  {
+    "video_id": "m4ixZSkju-c",
+    "product_id": "9004487196",
+    "published_at": "2026-12-14T08:52:00+09:00",
+    "product": "고스 2 in 1 미니온풍기 PTC온풍기 GH-07W, 단일색상",
+    "category": "생활 편의",
+    "hook_pattern": "loss_warning",
+    "status": "published"
   }
 ]
