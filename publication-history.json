@@ -95,5 +95,14 @@
     "category": "생활 편의",
     "hook_pattern": "loss_warning",
     "status": "published"
+  },
+  {
+    "video_id": "7HbEtQOAxU0",
+    "product_id": "8421423837",
+    "published_at": "2026-12-15T00:29:00+09:00",
+    "product": "소싱 제로 프로 신발 건조기, DSHJ-S-2214C, 화이트",
+    "category": "정리·수납",
+    "hook_pattern": "empathy",
+    "status": "published"
   }
 ]
