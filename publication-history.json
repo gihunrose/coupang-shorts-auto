@@ -113,5 +113,14 @@
     "category": "욕실/안전",
     "hook_pattern": "question",
     "status": "published"
+  },
+  {
+    "video_id": "T1G4p1U9ReM",
+    "product_id": "4964096424",
+    "published_at": "2026-12-16T19:30:00+09:00",
+    "product": "므어므어스튜디오 마그넷 홀더 멀티랙 키친타올 걸이 라지, 퓨어화이트, 1개",
+    "category": "주방",
+    "hook_pattern": "reversal",
+    "status": "published"
   }
 ]
