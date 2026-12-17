@@ -50,7 +50,8 @@ def checked(receipt,root):
     if isinstance(short_title,str) and short_title.strip():
         row["short_title"]=short_title.strip()
     return row
-def prepare(receipt,catalog,history,root):
+ACK_FILE="guard-exceptions.json"
+def prepare(receipt,catalog,history,root,ack_category_repeat=None):
     row=checked(receipt,root)
     existing=[x for x in catalog if x["video_id"]==row["video_id"]]
     h=[x for x in history if x["video_id"]==row["video_id"]]
@@ -63,21 +64,33 @@ def prepare(receipt,catalog,history,root):
     if any(dt.datetime.fromisoformat(r["published_at"])>stamp for r in history):
         raise ValueError("Out-of-order receipt; reconcile chronological history")
     issues=blockers(row,history,stamp)
+    acked=[]
+    if ack_category_repeat:
+        # Explicit, recorded exception for one named blocker only; every other blocker still applies.
+        if "Consecutive category repetition" not in issues:
+            raise ValueError("--ack-category-repeat given but that blocker is not present")
+        issues=[i for i in issues if i!="Consecutive category repetition"]
+        acked=[{"video_id":row["video_id"],"product_id":row["product_id"],"category":row["category"],"published_at":row["published_at"],"blocker":"Consecutive category repetition","reason":ack_category_repeat}]
     if issues: raise ValueError("; ".join(issues))
     hrow={k:row[k] for k in ("video_id","product_id","published_at","product","category","hook_pattern","status")}
-    return sorted([*catalog,row],key=lambda r:dt.datetime.fromisoformat(r["published_at"]),reverse=True),[*history,hrow],True
+    return sorted([*catalog,row],key=lambda r:dt.datetime.fromisoformat(r["published_at"]),reverse=True),[*history,hrow],True,acked
 
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("receipt",type=Path)
     p.add_argument("--apply",action="store_true")
+    p.add_argument("--ack-category-repeat",default=None,metavar="REASON",help="Record an explicit exception for the consecutive-category blocker, with the reason")
     a=p.parse_args()
     root=Path(__file__).resolve().parent
     cp=root/"shop/products.json"; hp=root/"publication-history.json"
-    c,h,changed=prepare(json.loads(a.receipt.read_text(encoding="utf-8")),json.loads(cp.read_text(encoding="utf-8")),json.loads(hp.read_text(encoding="utf-8")),root)
+    c,h,changed,acked=prepare(json.loads(a.receipt.read_text(encoding="utf-8")),json.loads(cp.read_text(encoding="utf-8")),json.loads(hp.read_text(encoding="utf-8")),root,a.ack_category_repeat)
     if a.apply and changed:
+        if acked:
+            ap=root/ACK_FILE
+            prev=json.loads(ap.read_text(encoding="utf-8")) if ap.exists() else []
+            ap.write_text(json.dumps([*prev,*acked],ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         # Atomicity at Git commit level: both files must be committed together.
         cp.write_text(json.dumps(c,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         hp.write_text(json.dumps(h,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({"valid":True,"changed":changed,"applied":a.apply and changed,"catalog_count":len(c),"visible_max":10}))
+    print(json.dumps({"valid":True,"changed":changed,"applied":a.apply and changed,"catalog_count":len(c),"visible_max":10,"acked":acked},ensure_ascii=False))
 if __name__=="__main__":main()
