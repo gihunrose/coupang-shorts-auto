@@ -2,7 +2,8 @@
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const affiliate=(s)=>{try{const u=new URL(s);return u.protocol==="https:"&&u.hostname==="link.coupang.com"&&!u.port&&!u.username&&!u.password&&/^\/a\/[A-Za-z0-9_-]+\/?$/.test(u.pathname)&&!u.hash;}catch{return false;}};
 const valid=(p)=>p&&p.status==="published"&&/^[A-Za-z0-9_-]{11}$/.test(p.video_id)&&Number.isFinite(Date.parse(p.published_at))&&typeof p.title==="string"&&typeof p.description==="string"&&affiliate(p.affiliate_url);
-const latest=(rows)=>{const seen=new Set();return rows.filter(valid).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)).filter(p=>{const key=p.product_id?String(p.product_id):p.product||p.title;if(seen.has(key))return false;seen.add(key);return true;}).slice(0,10);};
+const publishedProducts=(rows)=>{const seen=new Set();return rows.filter(valid).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)).filter(p=>{const key=p.product_id?String(p.product_id):p.product||p.title;if(seen.has(key))return false;seen.add(key);return true;});};
+const latest=(rows)=>publishedProducts(rows).slice(0,10);
 const safeImage=(p)=>{if(p.image_type==="video_preview"&&p.image_url==="https://i.ytimg.com/vi/"+p.video_id+"/hqdefault.jpg")return p.image_url;if(p.image_type==="authorized_product_photo"&&p.image_rights_verified===true&&/^images\/[A-Za-z0-9_.-]+\.(?:jpg|jpeg|png|webp)$/i.test(p.image_url)&&!p.image_url.includes(".."))return p.image_url;return null;};
 // Grid cards show a short title: an explicit short_title wins, otherwise the ad tag and
 // trailing clause are trimmed and the rest is cut at a word boundary (2 lines max in CSS).
@@ -21,6 +22,38 @@ const body=el("div","cardbody");const meta=el("div","meta");meta.append(el("span
 const buy=el("a","cta","쿠팡에서 보기 ↗");buy.href=p.affiliate_url;buy.target="_blank";buy.rel=SPONSORED;buy.setAttribute("aria-label",shortTitle(p)+" 쿠팡에서 보기 (새 창)");
 const watch=el("a","watch","소개 쇼츠 다시 보기");watch.href="https://www.youtube.com/shorts/"+p.video_id;watch.target="_blank";watch.rel="noopener noreferrer";watch.setAttribute("aria-label",shortTitle(p)+" 소개 쇼츠 다시 보기 (새 창)");
 body.append(buy,watch);a.append(th,body);return a;}
-async function main(){const list=document.querySelector("#items"),search=document.querySelector("#search");try{const r=await fetch("products.json",{cache:"no-cache"});if(!r.ok)throw Error("fetch");const rows=latest(await r.json());document.querySelector("#count").textContent="최신순 · "+rows.length+"개";function render(){const q=search.value.trim().toLocaleLowerCase("ko");const selected=rows.filter(p=>[p.title,p.short_title,p.product,p.category,p.description].join(" ").toLocaleLowerCase("ko").includes(q));list.replaceChildren(...(selected.length?selected.map(card):[el("p",null,"표시할 상품이 없습니다.")]));}search.addEventListener("input",render);render();}catch{list.replaceChildren(el("p",null,"상품 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요."));}}
+function selectProducts(products, query) {
+  const term = query.trim().toLocaleLowerCase("ko");
+  const matches = term ? products.filter(p =>
+    [p.title, p.short_title, p.product, p.category, p.description]
+      .join(" ").toLocaleLowerCase("ko").includes(term)
+  ) : products;
+  return { items: matches.slice(0, 10), total: matches.length, searching: Boolean(term) };
+}
+
+async function main() {
+  const list = document.querySelector("#items");
+  const search = document.querySelector("#search");
+  const count = document.querySelector("#count");
+  try {
+    const r = await fetch("products.json", {cache: "no-cache"});
+    if (!r.ok) throw Error("fetch");
+    const products = publishedProducts(await r.json());
+    count.setAttribute("aria-live", "polite");
+    function render() {
+      const {items, total, searching} = selectProducts(products, search.value);
+      const shown = items.length + "개";
+      count.textContent = !searching ? "최신순 · " + shown
+        : total > items.length ? "검색 결과 " + total + "개 중 최신 " + shown
+        : "검색 결과 " + shown;
+      list.replaceChildren(...(items.length ? items.map(card)
+        : [el("p", null, searching ? "검색 결과가 없습니다." : "표시할 상품이 없습니다.")]));
+    }
+    search.addEventListener("input", render);
+    render();
+  } catch {
+    list.replaceChildren(el("p", null, "상품 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요."));
+  }
+}
 if(typeof document!=="undefined"&&typeof window!=="undefined")main();
 if(typeof module!=="undefined")module.exports={latest,affiliate,safeImage,shortTitle,priceText,cleanTitle,card,productLink};
