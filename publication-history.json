@@ -140,5 +140,14 @@
     "category": "생활 편의",
     "hook_pattern": "loss_warning",
     "status": "published"
+  },
+  {
+    "video_id": "5U9IKREnB30",
+    "product_id": "8255333234",
+    "published_at": "2026-12-19T08:41:00+09:00",
+    "product": "코멧 자동 센서 모션 인식 냄새차단 쓰레기통 15L+18L [1+1 = 2개 구성]",
+    "category": "주방",
+    "hook_pattern": "result_reveal",
+    "status": "published"
   }
 ]
