@@ -131,5 +131,14 @@
     "category": "주방",
     "hook_pattern": "situation_naming",
     "status": "published"
+  },
+  {
+    "video_id": "gxBIYVZ2FQU",
+    "product_id": "8399353189",
+    "published_at": "2026-12-18T19:40:00+09:00",
+    "product": "타이거라이프 출입이 편한 사이드형 자동자석 엠보싱패딩 현관 방풍비닐 방한커튼, 100x220cm, 1개",
+    "category": "생활 편의",
+    "hook_pattern": "loss_warning",
+    "status": "published"
   }
 ]
