@@ -57,7 +57,7 @@ def prepare(receipt,catalog,history,root,ack_category_repeat=None):
     h=[x for x in history if x["video_id"]==row["video_id"]]
     if existing or h:
         if len(existing)==len(h)==1 and all(existing[0].get(k)==row.get(k) for k in CORE) and all(h[0].get(k)==row[k] for k in ("video_id","product_id","published_at","product","category","hook_pattern","status")):
-            return catalog,history,False
+            return catalog,history,False,[]
         raise ValueError("Existing video conflicts or incomplete history; reconcile manually")
     stamp=dt.datetime.fromisoformat(row["published_at"])
     # Reject backdated receipt if a later publication is already recorded.
