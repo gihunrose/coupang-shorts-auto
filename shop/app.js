@@ -22,11 +22,15 @@ const body=el("div","cardbody");const meta=el("div","meta");meta.append(el("span
 const buy=el("a","cta","쿠팡에서 보기 ↗");buy.href=p.affiliate_url;buy.target="_blank";buy.rel=SPONSORED;buy.setAttribute("aria-label",shortTitle(p)+" 쿠팡에서 보기 (새 창)");
 const watch=el("a","watch","소개 쇼츠 다시 보기");watch.href="https://www.youtube.com/shorts/"+p.video_id;watch.target="_blank";watch.rel="noopener noreferrer";watch.setAttribute("aria-label",shortTitle(p)+" 소개 쇼츠 다시 보기 (새 창)");
 body.append(buy,watch);a.append(th,body);return a;}
+function normalizeQuery(value) {
+  return String(value ?? "").normalize("NFKC").toLocaleLowerCase("ko").replace(/\s+/gu, "");
+}
+
 function selectProducts(products, query) {
-  const term = query.trim().toLocaleLowerCase("ko");
+  const term = normalizeQuery(query);
   const matches = term ? products.filter(p =>
     [p.title, p.short_title, p.product, p.category, p.description]
-      .join(" ").toLocaleLowerCase("ko").includes(term)
+      .some(field => normalizeQuery(field).includes(term))
   ) : products;
   return { items: matches.slice(0, 10), total: matches.length, searching: Boolean(term) };
 }
