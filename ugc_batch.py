@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
-from free_video import hf
+from free_video import hf, MIN_SECONDS, MAX_SECONDS, DEFAULT_SECONDS
 
 SEOUL = ZoneInfo("Asia/Seoul")
 
@@ -25,9 +25,9 @@ def valid(item, root):
     ident = item.get("id", "")
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", ident):
         raise ValueError("Invalid id")
-    seconds = item.get("seconds", 7)
-    if type(seconds) is not int or not 5 <= seconds <= 8:
-        raise ValueError("Duration must be 5–8 seconds")
+    seconds = item.get("seconds", DEFAULT_SECONDS)
+    if type(seconds) is not int or not MIN_SECONDS <= seconds <= MAX_SECONDS:
+        raise ValueError("Duration must be 15–30 seconds")
     ref = (root / item["reference"]).resolve()
     if not ref.is_relative_to((root / "media").resolve()) or not ref.is_file() or ref.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp"):
         raise ValueError("Reference must be an approved local image in media/")
@@ -55,7 +55,7 @@ def media_check(path, expected):
     duration = float(info["format"]["duration"])
     video = next((s for s in info["streams"] if s["codec_type"]=="video"), None)
     audio = next((s for s in info["streams"] if s["codec_type"]=="audio"), None)
-    if not 5<=duration<=8 or abs(duration-expected)>0.15 or not video or not audio or video["width"]*16!=video["height"]*9:
+    if not MIN_SECONDS<=duration<=MAX_SECONDS or abs(duration-expected)>0.15 or not video or not audio or video["width"]*16!=video["height"]*9:
         raise ValueError("Media check failed: duration/aspect/audio")
     return {"duration":duration,"width":video["width"],"height":video["height"],"audio":audio["codec_name"]}
 

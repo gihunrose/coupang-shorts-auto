@@ -35,6 +35,8 @@ def blockers(candidate, history, now=None):
         reasons.append("Consecutive category repetition")
     if candidate.get("hook_pattern") and sum(r.get("hook_pattern")==candidate["hook_pattern"] for _,r in valid[:2])>0:
         reasons.append("Hook repeated within last two publications")
+    if candidate.get("episode") is not None and any(r.get("episode") is not None and str(r["episode"])==str(candidate["episode"]) for _,r in valid):
+        reasons.append("Episode number already used")
     return reasons
 if __name__=="__main__":
     import argparse

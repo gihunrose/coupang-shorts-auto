@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from publication_guard import blockers, SEOUL
 
 # Fields that identify a recorded publication; display-only fields (e.g. short_title) are not compared.
-CORE=("product_id","video_id","published_at","title","product","category","description","hook_pattern","affiliate_url","image_type","image_rights_verified","image_url","status")
+CORE=("product_id","video_id","published_at","title","product","category","description","hook_pattern","affiliate_url","image_type","image_rights_verified","image_url","status","episode")
 DISCLOSURE="이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 def checked(receipt,root):
     for k in ("public_video_verified","affiliate_verified","product_verified","disclosure_verified","ai_label_verified","profile_cta_verified"):
@@ -33,6 +33,13 @@ def checked(receipt,root):
     short_title=receipt.get("short_title")
     if short_title is not None and (not isinstance(short_title,str) or not 0<len(short_title.strip())<=40 or "\n" in short_title):
         raise ValueError("Invalid short_title")
+    # Unique episode number (#01, #19, ...): must be stated on the receipt and appear in the title.
+    episode=receipt.get("episode")
+    if not isinstance(episode,int) or isinstance(episode,bool) or not 1<=episode<=999:
+        raise ValueError("Episode number required (1–999)")
+    label=f"#{episode:02d}"
+    if label not in receipt["title"]:
+        raise ValueError("Title must include the episode number "+label)
     image=receipt.get("image_url")
     if image:
         if receipt.get("image_rights_verified") is not True or not re.fullmatch(r"images/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)",image):
@@ -43,7 +50,7 @@ def checked(receipt,root):
     price=receipt.get("price")
     if price is not None and (not isinstance(price,int) or isinstance(price,bool) or not 0<price<=10000000):
         raise ValueError("Invalid price")
-    row=dict(product_id=pid,video_id=vid,published_at=t.astimezone(SEOUL).isoformat(),title=receipt["title"],product=receipt["product"],category=receipt["category"],description=receipt["description"],hook_pattern=receipt["hook_pattern"],affiliate_url=receipt["affiliate_url"],image_type="authorized_product_photo" if image else "video_preview",image_rights_verified=bool(image),image_url=image or "https://i.ytimg.com/vi/"+vid+"/hqdefault.jpg",status="published")
+    row=dict(product_id=pid,video_id=vid,published_at=t.astimezone(SEOUL).isoformat(),title=receipt["title"],product=receipt["product"],category=receipt["category"],description=receipt["description"],hook_pattern=receipt["hook_pattern"],affiliate_url=receipt["affiliate_url"],image_type="authorized_product_photo" if image else "video_preview",image_rights_verified=bool(image),image_url=image or "https://i.ytimg.com/vi/"+vid+"/hqdefault.jpg",status="published",episode=episode)
     if price is not None:
         row["price"]=price
     # Optional display-only short title for the 2-3 column grid card; the frontend derives one when absent.
@@ -56,9 +63,12 @@ def prepare(receipt,catalog,history,root,ack_category_repeat=None):
     existing=[x for x in catalog if x["video_id"]==row["video_id"]]
     h=[x for x in history if x["video_id"]==row["video_id"]]
     if existing or h:
-        if len(existing)==len(h)==1 and all(existing[0].get(k)==row.get(k) for k in CORE) and all(h[0].get(k)==row[k] for k in ("video_id","product_id","published_at","product","category","hook_pattern","status")):
+        if len(existing)==len(h)==1 and all(existing[0].get(k)==row.get(k) for k in CORE) and all(h[0].get(k)==row[k] for k in ("video_id","product_id","published_at","product","category","hook_pattern","status","episode")):
             return catalog,history,False,[]
         raise ValueError("Existing video conflicts or incomplete history; reconcile manually")
+    for x in [*catalog,*history]:
+        if x.get("episode") is not None and str(x.get("episode"))==str(row["episode"]) and x.get("video_id")!=row["video_id"]:
+            raise ValueError("Episode number already used")
     stamp=dt.datetime.fromisoformat(row["published_at"])
     # Reject backdated receipt if a later publication is already recorded.
     if any(dt.datetime.fromisoformat(r["published_at"])>stamp for r in history):
@@ -72,7 +82,7 @@ def prepare(receipt,catalog,history,root,ack_category_repeat=None):
         issues=[i for i in issues if i!="Consecutive category repetition"]
         acked=[{"video_id":row["video_id"],"product_id":row["product_id"],"category":row["category"],"published_at":row["published_at"],"blocker":"Consecutive category repetition","reason":ack_category_repeat}]
     if issues: raise ValueError("; ".join(issues))
-    hrow={k:row[k] for k in ("video_id","product_id","published_at","product","category","hook_pattern","status")}
+    hrow={k:row[k] for k in ("video_id","product_id","published_at","product","category","hook_pattern","status","episode")}
     return sorted([*catalog,row],key=lambda r:dt.datetime.fromisoformat(r["published_at"]),reverse=True),[*history,hrow],True,acked
 
 def main():

@@ -26,6 +26,9 @@ class PublicationTest(unittest.TestCase):
         self.assertEqual(blockers(self.c,[dict(self.h,product_id="100",published_at="2026-10-01T08:00:00+09:00")],self.now),[])
     def test_hook(self):
         self.assertIn("Hook repeated within last two publications",blockers(self.c,[dict(self.h,hook_pattern="question")],self.now))
+    def test_episode_unique(self):
+        self.assertIn("Episode number already used",blockers(dict(self.c,episode=19),[dict(self.h,episode=19)],self.now))
+        self.assertEqual(blockers(dict(self.c,episode=20),[dict(self.h,episode=19)],self.now),[])
     def test_empty_id(self):
         self.assertTrue(blockers(dict(self.c,product_id=None),[],self.now))
     def test_clear(self):

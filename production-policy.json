@@ -1,7 +1,17 @@
 {
-  "duration_min": 5,
-  "duration_max": 8,
-  "duration_default": 7,
+  "duration_min": 15,
+  "duration_max": 30,
+  "duration_default": 22,
+  "video_structure": {
+    "hook_seconds": 3,
+    "demo_seconds": [
+      10,
+      20
+    ],
+    "cta_seconds": 3,
+    "summary": "3초 후킹 → 10~20초 문제해결·비교 시연 → 3초 CTA",
+    "notes": "Every Short opens with a 3-second hook naming the problem or surprising result, spends 10–20 seconds actually demonstrating or comparing the product solving it, and closes with a 3-second profile-link CTA. The caption overlay runs through the hook and demo; the profile CTA overlay covers the final 3 seconds."
+  },
   "daily_target": 2,
   "daily_limit": {
     "default": 2,
@@ -33,9 +43,22 @@
   ],
   "target_age": "40–70",
   "preferred_price_krw": [
-    10000,
-    30000
+    30000,
+    150000
   ],
+  "product_selection_focus": {
+    "summary": "3~15만 원대 문제해결형·고단가 틈새템 중심",
+    "preferred": [
+      "a specific, visible household or self-care problem solved by one product",
+      "comparison or demonstration that needs 10–20 seconds to be convincing",
+      "niche problem-solving items in the KRW 30,000–150,000 band where the result justifies the price"
+    ],
+    "avoid": [
+      "common low-cost disposables and generic 10,000–30,000 KRW staple goods as the default choice",
+      "price inflation without a real problem-solving demonstration or verified value"
+    ],
+    "notes": "Prefer problem-solving, higher-ticket niche items over familiar low-price staples. The price band is a preference, not a rigid cutoff: never inflate price or make unsupported claims; verify the exact price and value from the product page."
+  },
   "preferred_rating_min": 4.3,
   "preferred_review_count_min": 100,
   "rocket_delivery_preferred": true,
@@ -70,8 +93,8 @@
   "approval_status": "not_confirmed",
   "actual_eligible_sales_krw": null,
   "approval_phase_price_preference_krw": [
-    15000,
-    40000
+    30000,
+    150000
   ],
   "approval_phase_scoring": {
     "purchase_intent": 30,
@@ -79,6 +102,31 @@
     "trust_and_value": 20,
     "verified_demand": 15,
     "free_render_fit": 10
+  },
+  "episode_numbering": {
+    "enabled": true,
+    "format": "#NN",
+    "digits": 2,
+    "required_in_title": true,
+    "last_used": 19,
+    "title_example": "[광고] #20 문틈 바람 막는 실리콘 문풍지",
+    "notes": "Every Short gets a unique episode number (#01, #02, …; #19 was the last used, #11 stays unused and numbers are never reused). Put the number in the YouTube title right after the [광고] tag, keep the same number in the Shorts package metadata (episode) and show the #NN badge on the storefront so a viewer can find the product from the Short just watched without searching."
+  },
+  "storefront_hero": {
+    "enabled": true,
+    "max_items": 2,
+    "notes": "The two most recently published products are shown at the top of the storefront as large one-tap hero cards with their #NN badge; the remaining latest items sit in the grid with category filters and #NN search."
+  },
+  "youtube_channel": {
+    "name": "하루 생활픽",
+    "handle": "@harumoodpick_kr",
+    "url": "https://www.youtube.com/@harumoodpick_kr",
+    "dedicated_coupang_partners_channel": true,
+    "separate_from": [
+      "@kihoonwon-c1m",
+      "@homepickhome"
+    ],
+    "notes": "쿠파스(쿠팡 파트너스 쇼츠) 전용 새 브랜드 채널을 분리 운영한다. 기존 이벤트 응모 겸용 계정(@kihoonwon-c1m, @homepickhome)에는 쿠파스 쇼츠와 제휴 링크를 올리지 않는다."
   },
   "creative_strategy": {
     "name": "runner_up_reference_first",

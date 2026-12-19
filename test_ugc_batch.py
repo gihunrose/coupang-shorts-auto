@@ -10,15 +10,20 @@ class BatchTest(unittest.TestCase):
         self.root=Path(self.tmp.name)
         (self.root/"media").mkdir()
         (self.root/"media/ref.png").write_bytes(b"test fixture")
-        self.item=dict(id="sku_test", seconds=7, product_name="Test", spoken_line="확인해 보세요.",
+        self.item=dict(id="sku_test", seconds=22, product_name="Test", spoken_line="확인해 보세요.",
           reference="media/ref.png", affiliate_url="https://link.coupang.com/example",
           rights_verified=True,product_verified=True,affiliate_verified=True,approved_for_generation=True)
     def test_valid(self):
-        self.assertEqual(valid(self.item,self.root)[1],7)
+        self.assertEqual(valid(self.item,self.root)[1],22)
+        default=dict(self.item);default.pop("seconds")
+        self.assertEqual(valid(default,self.root)[1],22)
+        self.assertEqual(valid(dict(self.item,seconds=15),self.root)[1],15)
+        self.assertEqual(valid(dict(self.item,seconds=30),self.root)[1],30)
     def test_missing_approval(self):
         with self.assertRaises(ValueError): valid(dict(self.item,rights_verified=False),self.root)
     def test_invalid_duration(self):
-        with self.assertRaises(ValueError): valid(dict(self.item,seconds=9),self.root)
+        for bad in (9,14,31):
+            with self.assertRaises(ValueError): valid(dict(self.item,seconds=bad),self.root)
     def test_link_host(self):
         with self.assertRaises(ValueError): valid(dict(self.item,affiliate_url="https://link.coupang.com.fake.test/a"),self.root)
     def test_path_traversal(self):

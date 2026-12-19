@@ -18,6 +18,7 @@ def plan(candidates,history,root,now=None):
         r=[]
         for k in ("affiliate_verified","product_verified","rights_verified","approved_for_generation"):
             if c.get(k) is not True:r.append(k)
+        if type(c.get("episode")) is not int or not 1<=c["episode"]<=999:r.append("episode_number_missing")
         if not c.get("reference"):r.append("authorized_reference_missing")
         else:
             try:valid({**c,"product_name":c["product"]},root)
@@ -55,7 +56,7 @@ def main():
     candidates=json.loads((root/a.queue).read_text())["candidates"]
     history=json.loads((root/"publication-history.json").read_text())
     status=plan(candidates,history,root)
-    print(json.dumps({"affiliate_api_enabled":policy.get("affiliate_api_enabled"),"daily_target":policy["daily_target"],"candidates":status},ensure_ascii=False,indent=2))
+    print(json.dumps({"affiliate_api_enabled":policy.get("affiliate_api_enabled"),"daily_target":policy["daily_target"],"duration_min":policy["duration_min"],"duration_max":policy["duration_max"],"duration_default":policy["duration_default"],"episode_numbering":bool(policy.get("episode_numbering",{}).get("enabled")),"candidates":status},ensure_ascii=False,indent=2))
     if a.generate:
         if not a.confirmed_free_and_commercial_terms:p.error("Confirm current free allowance and commercial use terms")
         eligible=[{**c,"product_name":c["product"]} for c,s in zip(candidates,status) if s["generation_ready"]]

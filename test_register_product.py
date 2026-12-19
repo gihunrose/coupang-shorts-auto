@@ -5,10 +5,19 @@ class ReceiptTest(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
         self.root=Path(self.tmp.name)
-        self.r=dict(title="샘플",product="샘플 상품",product_id="123456789",category="주방",description="테스트",hook_pattern="demo",video_id="abcdefghijk",published_at="2026-12-10T05:00:00+09:00",affiliate_url="https://link.coupang.com/a/example",public_video_verified=True,affiliate_verified=True,product_verified=True,disclosure_verified=True,ai_label_verified=True,profile_cta_verified=True)
+        self.r=dict(title="[광고] #20 샘플",episode=20,product="샘플 상품",product_id="123456789",category="주방",description="테스트",hook_pattern="demo",video_id="abcdefghijk",published_at="2026-12-10T05:00:00+09:00",affiliate_url="https://link.coupang.com/a/example",public_video_verified=True,affiliate_verified=True,product_verified=True,disclosure_verified=True,ai_label_verified=True,profile_cta_verified=True)
     def test_add(self):
         # prepare() returns (catalog, history, changed, acked); a plain add records no exception.
-        c,h,ch,acked=prepare(self.r,[],[],self.root);self.assertTrue(ch);self.assertEqual(len(c),1);self.assertEqual(h[0]["video_id"],c[0]["video_id"]);self.assertEqual(acked,[])
+        c,h,ch,acked=prepare(self.r,[],[],self.root);self.assertTrue(ch);self.assertEqual(len(c),1);self.assertEqual(c[0]["episode"],20);self.assertEqual(h[0]["episode"],20);self.assertEqual(h[0]["video_id"],c[0]["video_id"]);self.assertEqual(acked,[])
+    def test_episode_required_and_matches_title(self):
+        r=dict(self.r);r.pop("episode")
+        with self.assertRaises(ValueError):prepare(r,[],[],self.root)
+        with self.assertRaises(ValueError):prepare(dict(self.r,episode=True),[],[],self.root)
+        with self.assertRaises(ValueError):prepare(dict(self.r,title="[광고] 샘플"),[],[],self.root)
+        with self.assertRaises(ValueError):prepare(dict(self.r,title="[광고] #19 샘플"),[],[],self.root)
+    def test_episode_unique(self):
+        h=[dict(video_id="1234567890a",product_id="999999999",product="다른 상품",category="정리",status="published",published_at="2026-12-08T05:00:00+09:00",hook_pattern="other",episode=20)]
+        with self.assertRaisesRegex(ValueError,"Episode number already used"):prepare(self.r,[],h,self.root)
     def test_idempotent(self):
         c,h,_,_=prepare(self.r,[],[],self.root)
         c2,h2,ch,acked=prepare(self.r,c,h,self.root);self.assertFalse(ch);self.assertEqual(acked,[]);self.assertEqual((c2,h2),(c,h))
@@ -31,7 +40,7 @@ class ReceiptTest(unittest.TestCase):
         with self.assertRaises(ValueError):prepare(dict(self.r,short_title="   "),[],[],self.root)
     def test_conflict(self):
         c,h,_,_=prepare(self.r,[],[],self.root)
-        with self.assertRaises(ValueError):prepare(dict(self.r,title="다른 제목"),c,h,self.root)
+        with self.assertRaises(ValueError):prepare(dict(self.r,title="[광고] #20 다른 제목"),c,h,self.root)
     def test_ack_category_repeat(self):
         # One previous publication in the same category triggers the blocker for the next one.
         h=[dict(video_id="1234567890a",product_id="999999999",product="다른 상품",category="주방",status="published",published_at="2026-12-08T05:00:00+09:00",hook_pattern="other")]

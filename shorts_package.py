@@ -9,6 +9,12 @@ from urllib.parse import urlsplit
 
 DISCLOSURE="이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 PROFILE="프로필 링크에서 상품 확인"
+# Shorts production policy (production-policy.json, 2026-12-19): 15–30 seconds, default 22,
+# 3-second hook -> 10–20 second problem-solving/comparison demo -> 3-second CTA.
+MIN_SECONDS=15
+MAX_SECONDS=30
+HOOK_SECONDS=3
+CTA_SECONDS=3
 
 def metadata(item):
     for k in ("rights_verified","product_verified","affiliate_verified","visual_review_passed","audio_review_passed"):
@@ -19,14 +25,18 @@ def metadata(item):
     if not re.fullmatch(r"[0-9]{5,20}",str(item["product_id"])):
         raise ValueError("Invalid product id")
     s=item["seconds"]
-    if type(s) is not int or not 5<=s<=8:
-        raise ValueError("Invalid duration")
+    if type(s) is not int or not MIN_SECONDS<=s<=MAX_SECONDS:
+        raise ValueError("Invalid duration: 15–30 seconds required")
+    episode=item.get("episode")
+    if type(episode) is not int or not 1<=episode<=999:
+        raise ValueError("Episode number required (1–999)")
+    label=f"#{episode:02d}"
     u=urlsplit(item["affiliate_url"])
     if u.scheme!="https" or u.netloc!="link.coupang.com" or not re.fullmatch(r"/a/[A-Za-z0-9_-]+/?",u.path) or u.query or u.fragment:
         raise ValueError("Original issued affiliate link required")
     title=item["title"].strip()
-    if not title.startswith("[광고] ") or len(title)>40:
-        raise ValueError("Title must start [광고], maximum 40 characters")
+    if not title.startswith("[광고] "+label+" ") or len(title)>40:
+        raise ValueError("Title must start [광고] #NN (matching episode), maximum 40 characters")
     desc=item["description"].strip()
     if not desc or len(desc)>250:
         raise ValueError("Missing or invalid description")
@@ -36,10 +46,12 @@ def metadata(item):
     tags=item.get("hashtags",[])
     if not isinstance(tags,list) or len(tags)>5 or any(not re.fullmatch(r"#[가-힣A-Za-z0-9_]{1,25}",t) for t in tags):
         raise ValueError("Invalid hashtags")
-    return {"title":title,"description":DISCLOSURE+"\n"+desc+"\n제품은 채널 프로필 링크에서 확인하세요.\n제휴 링크: "+item["affiliate_url"]+"\n"+" ".join(tags),
-            "comment":DISCLOSURE+"\n제품 확인: "+item["affiliate_url"]+"\n채널 프로필에서 클릭할 수 있습니다.",
+    return {"title":title,"description":DISCLOSURE+"\n"+desc+"\n영상 번호: "+label+"\n제품은 채널 프로필 링크에서 확인하세요.\n제휴 링크: "+item["affiliate_url"]+"\n"+" ".join(tags),
+            "comment":DISCLOSURE+"\n영상 번호: "+label+"\n제품 확인: "+item["affiliate_url"]+"\n채널 프로필에서 클릭할 수 있습니다.",
             "privacyStatus":"private","selfDeclaredMadeForKids":False,"containsSyntheticMedia":True,
             "product_id":str(item["product_id"]),"affiliate_url":item["affiliate_url"],"seconds":s,
+            "episode":episode,"episode_label":label,
+            "structure":{"hook_seconds":HOOK_SECONDS,"demo_seconds":s-HOOK_SECONDS-CTA_SECONDS,"cta_seconds":CTA_SECONDS},
             "publish_requires_review":True}
 
 def probe(path):
@@ -71,7 +83,7 @@ def build(item,root):
         def draw(name,size,y,enable=""):
             return ("drawtext=font=Noto Sans CJK KR:textfile="+name+".txt:expansion=none:fontsize="+str(size)+
                     ":fontcolor=white:box=1:boxcolor=black@0.85:boxborderw=18:x=(w-tw)/2:y="+str(y)+enable)
-        vf="scale=1080:1920,setsar=1,fps=30,"+draw("label",36,150)+","+draw("caption",56,1320,":enable='lt(t,"+str(seconds-2)+")'")+","+draw("cta",52,1320,":enable='gte(t,"+str(seconds-2)+")'")
+        vf="scale=1080:1920,setsar=1,fps=30,"+draw("label",36,150)+","+draw("caption",56,1320,":enable='lt(t,"+str(seconds-CTA_SECONDS)+")'")+","+draw("cta",52,1320,":enable='gte(t,"+str(seconds-CTA_SECONDS)+")'")
         subprocess.run(["ffmpeg","-v","error","-n","-i",str(source),"-map","0:v:0","-map","0:a:0","-t",str(seconds),"-vf",vf,"-c:v","libx264","-crf","19","-pix_fmt","yuv420p","-c:a","aac","-movflags","+faststart","video.mp4"],cwd=temp,check=True)
         check(temp/"video.mp4",seconds,True)
         (temp/"upload.json").write_text(json.dumps(info,ensure_ascii=False,indent=2),encoding="utf-8")
