@@ -1,5 +1,7 @@
 # Profile conversion setup (pre-approval)
-Use YouTube Studio > Customization > Profile > Links. For now register two direct links from the user's published-video handover, only after verifying destination and affiliate attribution in Partners. No external hosting necessary.
+쿠파스 전용 채널: **하루 생활픽** @harumoodpick_kr — https://www.youtube.com/@harumoodpick_kr (separate from the event-entry accounts @kihoonwon-c1m and @homepickhome; do not put 쿠파스 Shorts or affiliate links on those accounts).
+Set the channel profile link to the hosted latest-ten storefront https://pick.harumood.workers.dev. The storefront's top hero cards show the two newest products with their #NN episode badge for one-tap purchase; every Short title carries the same `[광고] #NN …` number so viewers can match or search `#19`.
+Use YouTube Studio > Customization > Profile > Links for any direct links from the user's published-video handover, only after verifying destination and affiliate attribution in Partners.
 - [광고] LED 돋보기 손톱깎이 — https://link.coupang.com/a/jlKw8wEKqG
 - [광고] 자석 케이블 홀더 — https://link.coupang.com/a/jlLE6D1DBA
 Channel description disclosure: 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.

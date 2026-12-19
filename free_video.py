@@ -10,14 +10,19 @@ from pathlib import Path
 MODEL = "agnes-video-2.5-flash"
 ROOT = "https://apihub.agnes-ai.com"
 SPACE = "Lightricks/LTX-2-3"
+# Shorts production policy (production-policy.json, 2026-12-19): 15–30 seconds, default 22.
+# The Instagram Reels workflow calls hf() directly with its own 5–8 s reels-policy.json duration.
+MIN_SECONDS = 15
+MAX_SECONDS = 30
+DEFAULT_SECONDS = 22
 PROMPT = ("Photorealistic vertical smartphone UGC concept, fictional Korean woman in her "
           "late 50s in an apartment, holding a generic unbranded LED magnifier nail clipper. "
           "She points to the lens and looks at the camera. Natural Korean speech: "
           "'손톱이 잘 안 보이면 돋보기와 조명 기능을 확인해 보세요.' "
           "No invented testimonial, price, logo or claims. Natural hands and skin.")
 def payload(seconds, prompt):
-    if type(seconds) is not int or not 5 <= seconds <= 8:
-        raise ValueError("Video length must be 5–8 seconds")
+    if type(seconds) is not int or not MIN_SECONDS <= seconds <= MAX_SECONDS:
+        raise ValueError("Video length must be 15–30 seconds")
     return {"model": MODEL, "prompt": prompt, "seconds": str(seconds),
             "mode": "text", "size": "720P", "aspect_ratio": "9:16", "n": 1}
 
@@ -97,7 +102,7 @@ def hf(seconds, prompt, target, reference=None):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--provider", choices=["agnes","hf"], required=True)
-    p.add_argument("--seconds", type=int, default=7)
+    p.add_argument("--seconds", type=int, default=DEFAULT_SECONDS)
     p.add_argument("--live", action="store_true")
     p.add_argument("--confirm-free-account", action="store_true",
                    help="Confirm current zero price, no paid billing/overage, permitted use")
@@ -115,8 +120,8 @@ def main():
         (agnes if args.provider=="agnes" else hf)(args.seconds,PROMPT,target)
         duration=float(subprocess.check_output(["ffprobe","-v","error","-show_entries",
             "format=duration","-of","default=nw=1:nk=1",str(target)],text=True))
-        if not 5 <= duration <= 8:
-            raise RuntimeError("Generated duration outside 5–8 seconds")
+        if not MIN_SECONDS <= duration <= MAX_SECONDS:
+            raise RuntimeError("Generated duration outside 15–30 seconds")
         print("Concept only; human quality/product/rights review required:",target)
     except Exception:
         target.unlink(missing_ok=True)

@@ -5,7 +5,8 @@
     "product_id": "1836620690",
     "category": "정리",
     "video_id": "ZZJUJ02uL1U",
-    "status": "reported_public_in_handover"
+    "status": "reported_public_in_handover",
+    "episode": 1
   },
   {
     "published_at": "2026-12-10T04:21:00+09:00",
@@ -13,7 +14,8 @@
     "product_id": null,
     "category": "자기관리",
     "video_id": "JON86iBw7g8",
-    "status": "reported_public_in_handover"
+    "status": "reported_public_in_handover",
+    "episode": 2
   },
   {
     "video_id": "o9rfpBtK-Fw",
@@ -22,7 +24,8 @@
     "product": "플라팜 길이조절 스푼일체형 밀폐 양념통, 300ml, 6개",
     "category": "주방",
     "hook_pattern": "solution_reveal",
-    "status": "published"
+    "status": "published",
+    "episode": 3
   },
   {
     "video_id": "7D8xS4o4OAQ",
@@ -31,7 +34,8 @@
     "product": "조명나라 풀스크린 와이드 LED 3색 인체감지 센서등 조명등 USB충전, 블랙",
     "category": "생활 편의",
     "hook_pattern": "night_pain",
-    "status": "published"
+    "status": "published",
+    "episode": 4
   },
   {
     "video_id": "OHNSNFcviPs",
@@ -40,7 +44,8 @@
     "product": "시노글라스 키텐실 실리콘 오일병 S CAP 크림화이트, 170ml, 5개",
     "category": "주방",
     "hook_pattern": "drip_mess_pain",
-    "status": "published"
+    "status": "published",
+    "episode": 5
   },
   {
     "video_id": "IVsBOJEEmkw",
@@ -49,7 +54,8 @@
     "product": "미리 미끄럼방지 욕실매트 90 x 100 x 1 cm, 베이지, 1개",
     "category": "욕실/안전",
     "hook_pattern": "slip_fear",
-    "status": "published"
+    "status": "published",
+    "episode": 6
   },
   {
     "video_id": "UCJZ3jFMcTg",
@@ -58,7 +64,8 @@
     "product": "코멧 슬라이딩 리빙박스 대형, 화이트, 4개",
     "category": "정리·수납",
     "hook_pattern": "pile_collapse",
-    "status": "published"
+    "status": "published",
+    "episode": 7
   },
   {
     "video_id": "loQ8trGuOKI",
@@ -67,7 +74,8 @@
     "product": "티엘팩토리 충전식 손난로 RY-HW5000 플랫블랙",
     "category": "생활 편의",
     "hook_pattern": "question",
-    "status": "published"
+    "status": "published",
+    "episode": 8
   },
   {
     "video_id": "TcNm5lwquQU",
@@ -76,7 +84,8 @@
     "product": "이지앤프리 다이얼 투핸들 김치통, 8L, 2개",
     "category": "주방",
     "hook_pattern": "empathy",
-    "status": "published"
+    "status": "published",
+    "episode": 9
   },
   {
     "video_id": "RQa-DE0J5gg",
@@ -85,7 +94,8 @@
     "product": "닥터피엘 필터 샤워기 세트, 1개, 혼합색상",
     "category": "욕실/안전",
     "hook_pattern": "risk_regret",
-    "status": "published"
+    "status": "published",
+    "episode": 10
   },
   {
     "video_id": "m4ixZSkju-c",
@@ -94,7 +104,8 @@
     "product": "고스 2 in 1 미니온풍기 PTC온풍기 GH-07W, 단일색상",
     "category": "생활 편의",
     "hook_pattern": "loss_warning",
-    "status": "published"
+    "status": "published",
+    "episode": 12
   },
   {
     "video_id": "7HbEtQOAxU0",
@@ -103,7 +114,8 @@
     "product": "소싱 제로 프로 신발 건조기, DSHJ-S-2214C, 화이트",
     "category": "정리·수납",
     "hook_pattern": "empathy",
-    "status": "published"
+    "status": "published",
+    "episode": 13
   },
   {
     "video_id": "VrmDgSxAdTU",
@@ -112,7 +124,8 @@
     "product": "오비안 모던 규조토 욕실 주방 발매트 대형, 베이지스트라이프",
     "category": "욕실/안전",
     "hook_pattern": "question",
-    "status": "published"
+    "status": "published",
+    "episode": 15
   },
   {
     "video_id": "T1G4p1U9ReM",
@@ -121,7 +134,8 @@
     "product": "므어므어스튜디오 마그넷 홀더 멀티랙 키친타올 걸이 라지, 퓨어화이트, 1개",
     "category": "주방",
     "hook_pattern": "reversal",
-    "status": "published"
+    "status": "published",
+    "episode": 14
   },
   {
     "video_id": "Mubvd8NKs9c",
@@ -130,7 +144,8 @@
     "product": "가정용 꽃잎형 기름튐방지 만능 뚜껑 실리콘 쿠킹 넘침 방지 회전 가능 냄비뚜껑 26.6/30.1/32.6cm, 1개",
     "category": "주방",
     "hook_pattern": "situation_naming",
-    "status": "published"
+    "status": "published",
+    "episode": 17
   },
   {
     "video_id": "gxBIYVZ2FQU",
@@ -139,7 +154,8 @@
     "product": "타이거라이프 출입이 편한 사이드형 자동자석 엠보싱패딩 현관 방풍비닐 방한커튼, 100x220cm, 1개",
     "category": "생활 편의",
     "hook_pattern": "loss_warning",
-    "status": "published"
+    "status": "published",
+    "episode": 16
   },
   {
     "video_id": "5U9IKREnB30",
@@ -148,7 +164,8 @@
     "product": "코멧 자동 센서 모션 인식 냄새차단 쓰레기통 15L+18L [1+1 = 2개 구성]",
     "category": "주방",
     "hook_pattern": "result_reveal",
-    "status": "published"
+    "status": "published",
+    "episode": 18
   },
   {
     "video_id": "HREbxLsSkSQ",
@@ -157,6 +174,7 @@
     "product": "프랑코홈 스마트 우산꽂이, 1개, 그레이",
     "category": "정리·수납",
     "hook_pattern": "situation_naming",
-    "status": "published"
+    "status": "published",
+    "episode": 19
   }
 ]

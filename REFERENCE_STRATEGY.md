@@ -5,7 +5,7 @@ For each platform, find at least 3 relevant public videos posted within 7 days, 
 Rank: recent view velocity 35%, relative outperformance 25%, audience fit 20%, purchase intent 15%, free production fit 5%. Missing evidence remains unscored, not a fabricated estimate.
 ## Translate rather than copy
 Extract the first 1.5 seconds, visual problem, demonstration, camera scale, pacing, subtitle rhythm, transition, CTA and reason to buy. Use a different original fictional presenter, scene, camera framing, Korean wording, licensed/original audio, and exact authorized product visuals. No downloaded reference frames/audio, creator impersonation, copied distinctive script or watermark. Do not fake product effects. Preserve ad and AI disclosure.
-Default 7s: 0–1.5 hook, 1.5–5 demo, 5–7 profile CTA. Adapt only the mechanics; validate product fidelity and speech.
+Default 22s (15–30s, production-policy.json): 0–3s hook, 3–19s problem-solving or comparison demo, 19–22s profile CTA (3-second CTA). Adapt only the mechanics; validate product fidelity and speech.
 Shorts: 40–70, practical benefits, clear subtitles. Reels: women 20–49, beauty/interior/parenting/everyday life; tasteful everyday UGC. Parenting requires applicable certification/recall and safety verification.
 ## Feedback
 Test two distinct concepts when quota permits, not near-identical spam. Use actual 48–72h retention, swipe/stay, clicks and eligible sales if available; don't infer attribution or winner from tiny samples. Never consume paid credits. Two total free generation attempts per day until extra verified free capacity exists. Public publishing and product listing only after actual authorization and verified publication. No artificial traffic.

@@ -10,6 +10,8 @@ class PipelineTest(unittest.TestCase):
             r=plan([c],[],Path(d))[0]
             self.assertFalse(r["generation_ready"])
             self.assertIn("authorized_reference_missing",r["generation_blockers"])
+            self.assertIn("episode_number_missing",r["generation_blockers"])
+            self.assertNotIn("episode_number_missing",plan([dict(c,episode=20)],[],Path(d))[0]["generation_blockers"])
     def test_today_limit(self):
         from publication_guard import SEOUL
         now=dt.datetime(2026,12,10,6,tzinfo=SEOUL)
