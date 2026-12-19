@@ -176,5 +176,15 @@
     "hook_pattern": "situation_naming",
     "status": "published",
     "episode": 19
+  },
+  {
+    "video_id": "DX9qNOVy04Y",
+    "product_id": "1257165111",
+    "published_at": "2026-12-20T08:42:43+09:00",
+    "product": "키친아트 휴대용 프리미오 폴딩 포트 0.6L (KK-F600HF)",
+    "category": "주방",
+    "hook_pattern": "question",
+    "status": "published",
+    "episode": 20
   }
 ]
