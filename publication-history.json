@@ -186,5 +186,15 @@
     "hook_pattern": "question",
     "status": "published",
     "episode": 20
+  },
+  {
+    "video_id": "xE_kMMfFH1Y",
+    "product_id": "7606164789",
+    "published_at": "2026-12-20T19:47:26+09:00",
+    "product": "88그로스 화장실 무선 전동 욕실 청소기 (화이트 BP202501WH / itemId=24951158790)",
+    "category": "욕실/안전",
+    "hook_pattern": "loss_warning",
+    "status": "published",
+    "episode": 21
   }
 ]
