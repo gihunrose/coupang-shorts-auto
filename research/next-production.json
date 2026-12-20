@@ -1,76 +1,105 @@
 {
-  "status": "public product references found; affiliate destinations inaccessible to web lookup; authorized images pending",
+  "status": "#20 HEVS-D100 published on @harumoodpick_kr (video gSs_53quQeE) 2026-12-20 08:58:44 KST and registered in store as #20; old-channel folding port reassigned to legacy #99; #21 occupied by old-channel 88그로스 (19:47), so the next new-channel slot is #22",
   "candidates": [
     {
       "id": "shorts-003",
-      "product_id": "9778183722",
-      "product": "생활톡 35mm 실리콘 문틀 현관문 바람막이 테이프 5m",
-      "category": "계절용품",
-      "product_url": "https://www.coupang.com/vp/products/9778183722",
-      "historic_review_count": 901,
+      "episode": 20,
+      "product_id": "7558115540",
+      "product": "한경희생활과학 나이트클린 UV 침구 청소기 HEVS-D100 (쿨화이트/웜 베이지)",
+      "category": "침구·가전",
+      "product_url": "https://www.coupang.com/vp/products/7558115540",
+      "price": 89000,
+      "list_price": 99000,
+      "rating": 4.8,
+      "historic_review_count": 2738,
+      "delivery": "로켓배송(무료배송, 내일 도착)",
+      "seller": "주식회사 한티앤에스",
       "seconds": 22,
-      "spoken_line": "문틈 바람, 실리콘 문풍지를 확인해 보세요.",
+      "spoken_line": "이불 먼지, 돌돌이로는 부족합니다. 진동으로 먼지를 털어 올리고, 흡입구로 빨아들입니다. 겉은 깨끗해 보여도, 먼지통엔 이만큼 쌓입니다. 헤파필터는 물로 씻고, 베개와 소파에도 씁니다. 20번, 프로필 링크에서 확인하세요.",
       "hook_pattern": "problem_question",
-      "shot": "Korean older adult beside closed door, holds actual product, demonstrates placement according to verified instructions. No simulated thermal test.",
-      "affiliate_url": "https://link.coupang.com/a/jlQgjvTnwW",
+      "shot": "Fictional Korean woman in her late 50s (AI-generated, labeled AI 생성 영상): hook patting duvet -> vacuum head moving over duvet -> translucent dustbin opened showing collected lint/dust -> HEPA filter rinsed under tap -> vacuum head on sofa cushion -> CTA holding vacuum and pointing to profile link with #20 badge.",
+      "affiliate_url": "https://link.coupang.com/a/jCtYENx9X2",
       "reference": null,
       "affiliate_verified": true,
-      "product_verified": false,
+      "product_verified": true,
       "rights_verified": false,
       "approved_for_generation": false,
       "source_urls": [
-        "https://www.coupang.com/vp/products/9778183722"
+        "https://www.coupang.com/vp/products/7558115540"
       ],
-      "draft_title": "[광고] #20 문틈 바람이 신경 쓰인다면 #Shorts",
-      "caption": "문틈 바람이 신경 쓰인다면",
-      "affiliate_destination_status": "verified: 9778183722 / itemId 29272825982 / lptag AF7594123",
+      "draft_title": "[광고] #20 이불 먼지 잡는 침구청소기",
+      "caption": "이불 먼지, 침구청소기로 확인",
       "cta": "프로필 링크에서 상품 확인",
-      "product_reference_status": "affiliate destination is the 루미하우 틈새 문풍지 listing; the recorded product label (생활톡 실리콘 문틀 테이프) does not match it, so re-select the exact item before generation",
-      "product_id_correction": "8461715969 -> 9778183722 (the issued link jlQgjvTnwW redirects to 9778183722)",
+      "description": "겉은 깨끗해 보여도 이불 속엔 먼지가 있습니다. 진동으로 먼지를 털어 올려 흡입하는 유선 침구청소기입니다. 분당 3,000회 진동과 회전 브러시, 판매처 표기 11,000Pa 흡입력, 350W 유선, 헤파필터 물세척. 89,000원 쿠팡 로켓배송(2026-12-20 기준).",
+      "hashtags": [
+        "#침구청소기",
+        "#이불먼지",
+        "#겨울침구",
+        "#한경희",
+        "#Shorts"
+      ],
+      "checked_at": "2026-12-20T05:43:00+09:00",
+      "options": [
+        "쿨화이트 (default selected)",
+        "웜 베이지"
+      ],
+      "item_id": "19906292250",
+      "notes": "AI-generated illustrative footage with 'AI 생성 영상' label; no UV sterilization / mite-removal / 99% claims; specs shown as 판매처 표기. Product fidelity: AI-generated white corded bedding vacuum with wide flat head, smoky translucent top dustbin and round black dial (brand logo absent in video). Affiliate short link issued by user and confirmed to redirect to product 7558115540 (302 Location, lptag AF7594123). Package out/shorts-003_package generated 2026-12-20; uploaded to @harumoodpick_kr (gSs_53quQeE) and made public 2026-12-20 08:58:44 KST; comment posted (pin blocked by YouTube phone-verification requirement); registered in shop/products.json as #20.",
+      "affiliate_destination_status": "verified: 7558115540 (link.coupang.com/a/jCtYENx9X2 -> 302 https://www.coupang.com/vp/products/7558115540, ctag=7558115540, lptag=AF7594123)",
       "affiliate_destination": {
-        "product_id": "9778183722",
-        "item_id": "29272825982",
+        "product_id": "7558115540",
         "lptag": "AF7594123",
-        "listing_name": "루미하우 틈새 문풍지 창문 틈새막이, 화이트, 1개",
-        "checked_at": "2026-12-10T11:35:00+09:00"
-      },
-      "episode": 20
+        "short_url": "https://link.coupang.com/a/jCtYENx9X2",
+        "checked_at": "2026-12-20T06:15:00+09:00"
+      }
     },
     {
       "id": "shorts-004",
-      "product_id": "4947594003",
-      "product": "필립스 GC026/00 보풀제거기",
+      "episode": 22,
+      "product_id": "48027966",
+      "product": "한경희생활과학 핸디 스팀다리미 HI-750WG (화이트그레이)",
       "category": "의류 관리",
-      "product_url": "https://www.coupang.com/vp/products/4947594003",
-      "historic_review_count": 40668,
+      "product_url": "https://www.coupang.com/vp/products/48027966",
+      "price": 32900,
+      "rating": 4.3,
+      "historic_review_count": 4511,
       "seconds": 22,
-      "spoken_line": "겨울옷 보풀, 전동 보풀제거기로 정리해 보세요.",
       "hook_pattern": "visual_problem",
-      "shot": "Korean older adult with actual device and knit laid flat, demonstrate only manufacturer-approved use with safety guard, no exaggerated result.",
-      "affiliate_url": "https://link.coupang.com/a/jlQhk6Jzcy",
+      "shot": "Proposed runner-up from 2026-12-19 research; verify price, option stock and affiliate link before generation.",
+      "affiliate_url": null,
       "reference": null,
       "affiliate_verified": false,
       "product_verified": false,
       "rights_verified": false,
       "approved_for_generation": false,
       "source_urls": [
-        "https://www.philips.co.kr/c-p/GC026_00/fabric-shaver/support"
+        "https://www.coupang.com/vp/products/48027966"
       ],
-      "draft_title": "[광고] #21 겨울옷 보풀 관리 #Shorts",
-      "caption": "겨울옷 보풀 정리",
-      "affiliate_destination_status": "web_lookup_unavailable",
-      "cta": "프로필 링크에서 상품 확인",
-      "product_reference_status": "public listing/model found; exact variant not matched to affiliate link",
-      "episode": 21
+      "checked_at": null,
+      "notes": "Episode renumbered from 21 to 22 on 2026-12-20 because #21 was used by the old-channel 88그로스 video (xE_kMMfFH1Y, 19:47) and the next new-channel slot is #22. Not re-verified on 2026-12-20; replace with 듀플렉스 P3 가열식 가습기(7619465604, 67,800원) if steam iron options are out of stock."
     }
   ],
   "corrections": [
     {
-      "date": "2026-12-10",
-      "fields": "candidates[0].product_id, product_url, source_urls",
-      "from": "8461715969",
-      "to": "9778183722",
-      "reason": "the issued affiliate link's destination product id; 8461715969 was wrong and the recorded product label does not match the destination listing"
+      "date": "2026-12-20",
+      "fields": "candidates[0]",
+      "from": "9778183722 생활톡 35mm 실리콘 문틀 테이프 5m (4,900~6,900원)",
+      "to": "7558115540 한경희생활과학 나이트클린 UV 침구 청소기 HEVS-D100 (89,000원)",
+      "reason": "user selected #20 = HEVS-D100 after the 2026-12-20 plan review; old #20 candidate was outside the 30,000–150,000원 policy band and its affiliate destination did not match the recorded product"
+    },
+    {
+      "date": "2026-12-20",
+      "fields": "candidates[1]",
+      "from": "4947594003 필립스 GC026/00 보풀제거기 (9,520~14,900원)",
+      "to": "48027966 한경희생활과학 핸디 스팀다리미 HI-750WG (32,900원)",
+      "reason": "old #21 candidate was below the price band and had weak-output reviews; runner-up avoids repeating #20's 침구·가전 category"
+    },
+    {
+      "date": "2026-12-20",
+      "fields": "candidates[1].episode",
+      "from": "21",
+      "to": "22",
+      "reason": "#21 is occupied in the store/history by the old-channel 88그로스 무선 전동 욕실 청소기 (xE_kMMfFH1Y, 2026-12-20 19:47); the next new-channel episode is #22"
     }
   ]
 }

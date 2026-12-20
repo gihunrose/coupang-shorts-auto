@@ -185,6 +185,16 @@
     "category": "주방",
     "hook_pattern": "question",
     "status": "published",
+    "episode": 99
+  },
+  {
+    "video_id": "gSs_53quQeE",
+    "product_id": "7558115540",
+    "published_at": "2026-12-20T08:58:44+09:00",
+    "product": "한경희생활과학 나이트클린 UV 침구 청소기 HEVS-D100 (쿨화이트/웜 베이지)",
+    "category": "침구·가전",
+    "hook_pattern": "problem_question",
+    "status": "published",
     "episode": 20
   },
   {

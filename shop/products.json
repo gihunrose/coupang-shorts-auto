@@ -18,10 +18,28 @@
     "short_title": "무선 전동 욕실청소기 25,800원"
   },
   {
+    "product_id": "7558115540",
+    "video_id": "gSs_53quQeE",
+    "published_at": "2026-12-20T08:58:44+09:00",
+    "title": "[광고] #20 이불 먼지 잡는 침구청소기",
+    "product": "한경희생활과학 나이트클린 UV 침구 청소기 HEVS-D100 (쿨화이트/웜 베이지)",
+    "category": "침구·가전",
+    "description": "겉은 깨끗해 보여도 이불 속엔 먼지가 있습니다. 진동으로 먼지를 털어 올려 흡입하는 유선 침구청소기입니다. 분당 3,000회 진동과 회전 브러시, 판매처 표기 11,000Pa 흡입력, 350W 유선, 헤파필터 물세척. 89,000원 쿠팡 로켓배송(2026-12-20 기준).",
+    "hook_pattern": "problem_question",
+    "affiliate_url": "https://link.coupang.com/a/jCtYENx9X2",
+    "image_type": "video_preview",
+    "image_rights_verified": false,
+    "image_url": "https://i.ytimg.com/vi/gSs_53quQeE/hqdefault.jpg",
+    "status": "published",
+    "episode": 20,
+    "price": 89000,
+    "short_title": "이불 먼지 잡는 침구청소기 89,000원"
+  },
+  {
     "product_id": "1257165111",
     "video_id": "DX9qNOVy04Y",
     "published_at": "2026-12-20T08:42:43+09:00",
-    "title": "#20 남이 쓴 포트 찝찝하다면? 접어서 29,900원",
+    "title": "남이 쓴 포트 찝찝하다면? 접어서 29,900원",
     "product": "키친아트 휴대용 프리미오 폴딩 포트 0.6L (KK-F600HF)",
     "category": "주방",
     "description": "접어서 가방에 쏙 들어가는 휴대용 폴딩 전기포트입니다. 0.6L 스테인리스, 29,900원 쿠팡 로켓배송.",
@@ -31,7 +49,7 @@
     "image_rights_verified": true,
     "image_url": "images/folding_port_1257165111.jpg",
     "status": "published",
-    "episode": 20,
+    "episode": 99,
     "price": 29900,
     "short_title": "폴딩 포트 0.6L 29,900원"
   },
