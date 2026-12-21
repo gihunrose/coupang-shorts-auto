@@ -216,5 +216,15 @@
     "hook_pattern": "night_pain",
     "status": "published",
     "episode": 22
+  },
+  {
+    "video_id": "ruFeolU5DfM",
+    "product_id": "194428415",
+    "published_at": "2026-12-21T19:30:00+09:00",
+    "product": "위즈웰 스마트 진공포장기 WH6010(옐로우) + 진공포장비닐 10p",
+    "category": "주방",
+    "hook_pattern": "loss_warning",
+    "status": "published",
+    "episode": 23
   }
 ]
