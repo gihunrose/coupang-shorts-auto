@@ -226,5 +226,25 @@
     "hook_pattern": "loss_warning",
     "status": "published",
     "episode": 23
+  },
+  {
+    "video_id": "1uxqF3qRA_4",
+    "product_id": "7778398303",
+    "published_at": "2026-12-22T08:30:00+09:00",
+    "product": "비타그램 파워 온열 미니 종아리 발마사지기 VG-IB1030",
+    "category": "자기관리",
+    "hook_pattern": "body_pain",
+    "status": "published",
+    "episode": 24
+  },
+  {
+    "video_id": "41pbnhrfwXE",
+    "product_id": "8425189634",
+    "published_at": "2026-12-22T19:30:00+09:00",
+    "product": "한경희 굿즈앤 PTC 욕실 온풍기 AFP-P4400-A(BR)",
+    "category": "욕실/안전",
+    "hook_pattern": "cold_discomfort",
+    "status": "published",
+    "episode": 25
   }
 ]
