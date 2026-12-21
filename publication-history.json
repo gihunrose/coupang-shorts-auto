@@ -206,5 +206,15 @@
     "hook_pattern": "loss_warning",
     "status": "published",
     "episode": 21
+  },
+  {
+    "video_id": "FmdGdIJCjzw",
+    "product_id": "7619465604",
+    "published_at": "2026-12-21T13:37:36+09:00",
+    "product": "듀플렉스 펌핑 가열식 가습기 4L, P3, 혼합색상",
+    "category": "침구·가전",
+    "hook_pattern": "night_pain",
+    "status": "published",
+    "episode": 22
   }
 ]
