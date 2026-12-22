@@ -246,5 +246,15 @@
     "hook_pattern": "cold_discomfort",
     "status": "published",
     "episode": 25
+  },
+  {
+    "video_id": "Za9uL23IN4M",
+    "product_id": "9830792060",
+    "published_at": "2026-12-23T08:24:54+09:00",
+    "product": "하늬홈 대용량 철제 드레스룸 스탠드 오픈형 옷장 시스템 행거",
+    "category": "정리·수납",
+    "hook_pattern": "pile_collapse",
+    "status": "published",
+    "episode": 26
   }
 ]
