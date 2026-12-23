@@ -256,5 +256,15 @@
     "hook_pattern": "pile_collapse",
     "status": "published",
     "episode": 26
+  },
+  {
+    "video_id": "suKhfexID_o",
+    "product_id": "8259269054",
+    "published_at": "2026-12-23T19:17:54+09:00",
+    "product": "필립스 핸디형 스팀 다리미 3000 시리즈, STH3020/10, 화이트",
+    "category": "생활 편의",
+    "hook_pattern": "situation_naming",
+    "status": "published",
+    "episode": 27
   }
 ]
