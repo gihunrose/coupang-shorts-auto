@@ -58,6 +58,8 @@ function selectProducts(products, query, category) {
     return [p.title, p.short_title, p.product, p.category, p.description, episodeLabel(p)]
       .some(field => normalizeQuery(field).includes(term));
   });
+  // A numeric query is an episode lookup first: the exact #NN row leads even when a newer description contains the digits.
+  if (numeric !== null) matches.sort((a, b) => Number(episodeNumber(b) === numeric) - Number(episodeNumber(a) === numeric));
   return { items: matches.slice(0, 10), total: matches.length, searching: Boolean(term), filtering: Boolean(categoryName) };
 }
 
