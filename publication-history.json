@@ -266,5 +266,15 @@
     "hook_pattern": "situation_naming",
     "status": "published",
     "episode": 27
+  },
+  {
+    "video_id": "P_jj9nrtCrw",
+    "product_id": "4604878225",
+    "published_at": "2026-12-24T19:43:00+09:00",
+    "product": "닌자 프로페셔널 초퍼 핸드블렌더 NJ1001KR",
+    "category": "주방",
+    "hook_pattern": "solution_reveal",
+    "status": "published",
+    "episode": 29
   }
 ]
